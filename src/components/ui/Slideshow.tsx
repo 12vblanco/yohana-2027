@@ -51,12 +51,12 @@ export function Slideshow({ items, label, interval = 5000, fit = 'cover', classN
             aria-hidden={idx !== i}
             aria-label={`Open ${it.title}`}
           >
-            <Img uri={it.src} alt={it.title} fit={fit} sizes="(max-width: 980px) 100vw, 824px" />
+            <Img uri={it.src} alt={it.title} fit={fit} sizes="(max-width: 980px) 100vw, 824px" className={styles.image} />
           </button>
         ))}
         <div className={styles.caption} aria-live="polite">
-          <strong>{item.title}</strong>
-          {item.description && <p>{item.description}</p>}
+          <strong className={styles.captionTitle}>{item.title}</strong>
+          {item.description && <p className={styles.captionText}>{item.description}</p>}
         </div>
       </div>
       {n > 1 && (

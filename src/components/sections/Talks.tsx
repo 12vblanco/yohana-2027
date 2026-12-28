@@ -6,9 +6,9 @@ import styles from './Talks.module.css';
 
 function Outline({ nodes }: { nodes: OutlineNode[] }) {
   return (
-    <ul>
+    <ul className={styles.outline}>
       {nodes.map((n) => (
-        <li key={n.text}>
+        <li key={n.text} className={styles.outlineItem}>
           {n.text}
           {n.children && <Outline nodes={n.children} />}
         </li>
@@ -20,7 +20,7 @@ function Outline({ nodes }: { nodes: OutlineNode[] }) {
 export function Talks() {
   const { heading, callout, items } = site.talks;
   return (
-    <section className={styles.talks} aria-labelledby="talks-workshops">
+    <section id="talks-workshops-section" className={styles.talks} data-nav-tone="dark" aria-labelledby="talks-workshops">
       <div className={`stage ${styles.inner}`}>
         <Callout data={callout} className={styles.callout} />
         <h2 id="talks-workshops" className={styles.heading}>
@@ -29,11 +29,11 @@ export function Talks() {
         <ul className={styles.grid}>
           {items.map((t) => (
             <li key={t.image} className={styles.card} tabIndex={0}>
-              <Img uri={t.image} alt={t.title} sizes="(max-width: 760px) 100vw, 429px" />
+              <Img uri={t.image} alt={t.title} sizes="(max-width: 760px) 100vw, 429px" className={styles.image} fit="contain" />
               <div className={styles.details}>
-                <h3 className="visually-hidden">{t.title}</h3>
+                <h3 className={`visually-hidden ${styles.title}`}>{t.title}</h3>
                 <p className={styles.host}>
-                  <strong>{t.hostLabel}:</strong> {t.host}
+                  <strong className={styles.hostLabel}>{t.hostLabel}:</strong> {t.host}
                 </p>
                 <p className={styles.outlineLabel}>Outline:</p>
                 <Outline nodes={t.outline} />

@@ -9,8 +9,8 @@ import styles from './ExhibitionDesign.module.css';
 export function ExhibitionDesign() {
   const { heading, video, floorPlans, callout, concepts, recent, portfolio } = site.exhibitionDesign;
   return (
-    <section aria-labelledby="exhibition-design">
-      <StripHeader id="exhibition-design" title={heading} video={video} />
+    <section id="exhibition-design-section" className={styles.section} data-nav-tone="light" aria-labelledby="exhibition-design">
+      <StripHeader tone="light" id="exhibition-design" title={heading} video={video} />
 
       <div className={`paper ${styles.paper}`}>
         <div className={`stage ${styles.ruled}`}>

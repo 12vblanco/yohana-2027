@@ -15,12 +15,39 @@
   text-decoration: none;
   color: var(--c-white);
   font-family: var(--f-sans);
-  font-weight: 300;
+  font-weight: 500;
   font-size: 1.125rem;
 }
-.brand img {
-  width: 23px;
-  height: 30px;
+.name {
+}
+
+.signature {
+  width: 30px;
+  height: 38px;
+  overflow: visible;
+}
+.signaturePath {
+  fill: none;
+  stroke: var(--c-white);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+  animation: write 1.8s cubic-bezier(0.45, 0, 0.35, 1) 0.3s both;
+}
+
+@keyframes write {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
 }
 
 .hero {
@@ -28,6 +55,16 @@
   height: 615px;
   overflow: hidden;
   background: #1a1a1a;
+}
+
+/* dark scrim between the video and the text so the copy stays readable */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(3, 3, 26, 0.7) 0%, rgba(3, 3, 26, 0.5) 45%, rgba(3, 3, 26, 0) 75%);
 }
 
 .inner {
@@ -42,7 +79,7 @@
   left: var(--rule-x);
   top: 162px;
   bottom: 0;
-  width: 6px;
+  width: var(--rule-w);
   background: var(--c-yellow);
 }
 
@@ -55,6 +92,7 @@
   font-size: var(--fs-lead);
   line-height: 1.25;
   color: var(--c-white);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
 }
 
 .headline {
@@ -68,6 +106,36 @@
   line-height: 0.88;
   letter-spacing: -0.02em;
   color: var(--c-white);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* opens the background video in a modal */
+.watch {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid var(--c-white);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  color: var(--c-white);
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.watch:hover,
+.watch:focus-visible {
+  background: var(--c-yellow);
+  border-color: var(--c-yellow);
+  color: var(--c-ink);
+}
+.watchIcon {
+  width: 24px;
+  height: 24px;
 }
 
 @media (max-width: 760px) {
@@ -81,6 +149,9 @@
   .inner::before {
     left: 0;
     top: 22%;
+  }
+  .hero::after {
+    background: linear-gradient(0deg, rgba(3, 3, 26, 0.7) 0%, rgba(3, 3, 26, 0.35) 60%, rgba(3, 3, 26, 0.5) 100%);
   }
   .intro {
     left: 1.25rem;

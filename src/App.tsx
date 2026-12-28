@@ -25,7 +25,7 @@ export default function App() {
         Skip to content
       </a>
       <SiteHeader />
-      <main id="main">
+      <main id="main" className={styles.main}>
         <Hero />
         <div className="paper">
           <About />

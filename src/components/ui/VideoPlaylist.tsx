@@ -3,7 +3,8 @@ import type { Video } from '../../content/types';
 import { ArrowRight, PlayIcon } from './icons';
 import styles from './VideoPlaylist.module.css';
 
-const thumb = (id: string, q = 'hqdefault') => `https://i.ytimg.com/vi/${id}/${q}.jpg`;
+// poster frames are stored locally by scripts/fetch-youtube-thumbs.mjs
+const thumb = (id: string, w: 1280 | 320) => `/media/youtube/${id}-${w}.webp`;
 
 /**
  * Main YouTube player + thumbnail rail (replaces Wix Video channel).
@@ -32,7 +33,7 @@ export function VideoPlaylist({ items }: { items: Video[] }) {
           />
         ) : (
           <button className={styles.poster} onClick={() => setPlaying(true)} aria-label={`Play video: ${v.title}`}>
-            <img src={thumb(v.youtubeId, 'maxresdefault')} alt="" loading="lazy" onError={(e) => (e.currentTarget.src = thumb(v.youtubeId))} />
+            <img className={styles.posterImage} src={thumb(v.youtubeId, 1280)} alt="" loading="lazy" />
             <span className={styles.title}>{v.title}</span>
             <span className={styles.play}>
               <PlayIcon />
@@ -43,9 +44,9 @@ export function VideoPlaylist({ items }: { items: Video[] }) {
 
       <ul className={styles.rail} ref={rail}>
         {items.map((item, i) => (
-          <li key={item.youtubeId}>
+          <li key={item.youtubeId} className={styles.railItem}>
             <button className={styles.thumb} data-active={i === current} onClick={() => select(i)} aria-label={`Play video: ${item.title}`}>
-              <img src={thumb(item.youtubeId, 'mqdefault')} alt="" loading="lazy" />
+              <img className={styles.thumbImage} src={thumb(item.youtubeId, 320)} alt="" loading="lazy" />
               <span className={styles.thumbTitle}>{i === current ? 'Now Playing' : item.title}</span>
             </button>
           </li>

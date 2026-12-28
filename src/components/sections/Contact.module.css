@@ -36,17 +36,21 @@
   padding: 0;
   list-style: none;
 }
-.icons a {
+.iconItem {
+}
+.iconLink {
   display: block;
   width: 38px;
   height: 38px;
   color: var(--c-black);
   transition: color var(--dur) var(--ease);
 }
-.icons a:hover {
+.iconLink:hover {
   color: var(--c-ink);
 }
-.icons svg {
+.break {
+}
+.iconSvg {
   width: 100%;
   height: 100%;
 }

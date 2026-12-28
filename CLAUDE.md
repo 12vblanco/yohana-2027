@@ -15,6 +15,8 @@ Read at session start: `context/current-feature.md` (status), `context/project-o
   carousel lightbox, video embed). External links are only warned about.
 - `npm run shots -- <url> <outDir> [w] [h]`: scrolling viewport screenshots (visual checks).
 - `npm run assets:fetch`: Wix media → `public/media/*.webp` + `src/content/media.json`. `node scripts/add-image.mjs <files>`: new local images.
+  `npm run assets:youtube`: YouTube poster frames → `public/media/youtube/` (rerun when a video is added).
+- CSS module classes render as readable `component__class` names (`vite.config.ts`); sections carry `*-section` ids.
 - Project skills: `add-content`, `optimize-media`, `visual-diff`, `deploy`, `new-section` (`.claude/skills/`).
 
 ## Git / deploy

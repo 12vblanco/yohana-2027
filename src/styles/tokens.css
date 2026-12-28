@@ -29,6 +29,7 @@
   /* layout: Wix used a 980px stage centred in the viewport */
   --stage: 980px;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --rule-w: 3px; /* width of every yellow vertical rule */
   --rule-x: 39px; /* yellow vertical rule offset inside the stage */
 
   /* motion */

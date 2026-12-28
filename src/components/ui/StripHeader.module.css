@@ -17,7 +17,7 @@
   left: var(--rule-x);
   top: 36%;
   bottom: 0;
-  width: 3px;
+  width: var(--rule-w);
   background: var(--c-yellow);
 }
 

@@ -3,10 +3,13 @@
   right: 10px;
   top: 50%;
   transform: translateY(-50%);
-  z-index: 50;
+  z-index: 90;
 }
 
-.nav ul {
+.item {
+}
+
+.list {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -14,7 +17,7 @@
   gap: 21px;
 }
 
-.nav a {
+.link {
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -22,8 +25,15 @@
   text-decoration: none;
   font-family: var(--f-serif);
   font-size: var(--fs-nav);
-  color: var(--c-grey-mid);
+  /* default = over a dark zone: light text with a dark halo */
+  --halo: rgba(0, 0, 0, 0.6);
+  color: var(--c-white);
+  text-shadow: 0 0 6px var(--halo), 0 0 2px var(--halo);
   transition: color var(--dur) var(--ease);
+}
+.link[data-tone='light'] {
+  --halo: rgba(255, 255, 255, 0.9);
+  color: var(--c-ink-strong);
 }
 
 .dot {
@@ -31,15 +41,25 @@
   height: 11px;
   border-radius: 50%;
   border: 2px solid currentColor;
+  box-shadow: 0 0 5px var(--halo);
   transition: background-color var(--dur) var(--ease);
 }
 
-.nav a:hover,
-.nav a[aria-current] {
+.link:hover,
+.link[aria-current] {
   color: var(--c-yellow);
 }
-.nav a[aria-current] .dot {
+.link[aria-current] .dot {
   background: currentColor;
+}
+/* hover on light zones: darker text (yellow would vanish) */
+.link[data-tone='light']:hover {
+  color: var(--c-black);
+}
+/* the current section is always yellow, text and dot; a dark halo keeps it readable on light zones */
+.link[data-tone][aria-current] {
+  --halo: rgba(0, 0, 0, 0.75);
+  color: var(--c-yellow);
 }
 
 /* labels need room: hide them (dots only) on narrower screens, hide the whole menu on phones */
@@ -49,12 +69,14 @@
     right: 32px;
     padding: 2px 6px;
     background: rgba(0, 0, 0, 0.6);
+    color: var(--c-white);
+    text-shadow: none;
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--dur) var(--ease);
   }
-  .nav a:hover .label,
-  .nav a:focus-visible .label {
+  .link:hover .label,
+  .link:focus-visible .label {
     opacity: 1;
   }
 }

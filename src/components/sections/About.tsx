@@ -8,7 +8,7 @@ import styles from './About.module.css';
 export function About() {
   const { heading, callout, photo, paragraphs, links } = site.about;
   return (
-    <section className={styles.about} aria-labelledby="about-heading">
+    <section id="about-section" className={styles.about} data-nav-tone="light" aria-labelledby="about-heading">
       <div className={`stage ${styles.grid}`}>
         <Callout data={callout} className={styles.callout} />
 
@@ -33,7 +33,9 @@ export function About() {
             {heading}
           </h2>
           {paragraphs.map((p) => (
-            <p key={p.slice(0, 24)}>{p}</p>
+            <p key={p.slice(0, 24)} className={styles.paragraph}>
+              {p}
+            </p>
           ))}
         </div>
       </div>

@@ -9,7 +9,7 @@
   left: var(--rule-x);
   top: -60px;
   bottom: 0;
-  width: 3px;
+  width: var(--rule-w);
   background: var(--c-yellow);
 }
 
@@ -26,7 +26,7 @@
 }
 
 .callout {
-  margin: 40px 0 110px -14px;
+  margin: 40px 0 110px calc(var(--rule-x) + 32px);
 }
 
 .recent {
@@ -66,4 +66,7 @@
   .callout {
     margin: 40px auto 80px;
   }
+}
+
+.section {
 }

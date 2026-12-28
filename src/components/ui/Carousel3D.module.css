@@ -2,48 +2,65 @@
   position: relative;
   width: 100%;
   padding-top: 1rem;
+  container-type: inline-size;
+  /* the centre slide is scaled 1.2x: leave room for the extra 10% above and below */
+  --slide-w: min(420px, 62cqw);
+  --slide-h: calc(var(--slide-w) * 11 / 16);
+  --grow: calc(var(--slide-h) * 0.1);
 }
 
 .track {
   position: relative;
-  height: clamp(220px, 32vw, 340px);
+  height: calc(var(--slide-h) + 2 * var(--grow));
   perspective: 1200px;
-  transform-style: preserve-3d;
+  /* flat (not preserve-3d) so z-index decides stacking: the centre slide is always on top */
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.dragging {
+  cursor: grabbing;
+}
+.dragging .slide {
+  transition: none;
 }
 
 .slide {
   position: absolute;
-  top: 0;
+  top: var(--grow);
   left: 50%;
-  width: min(420px, 62%);
+  width: var(--slide-w);
   aspect-ratio: 16 / 11;
-  margin-left: calc(min(420px, 62%) / -2);
+  margin-left: calc(var(--slide-w) / -2);
   padding: 0;
   border: 0;
   background: #f4f4f4;
-  cursor: pointer;
+  cursor: inherit;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
   transition: transform 600ms var(--ease), opacity 600ms var(--ease);
 }
-.slide img {
+.image {
   width: 100%;
   height: 100%;
+  -webkit-user-drag: none;
+  pointer-events: none;
 }
 
 .arrow {
   position: absolute;
-  top: calc(1rem + clamp(220px, 32vw, 340px) / 2);
+  top: calc(1rem + var(--grow) + var(--slide-h) / 2);
   width: 40px;
   height: 40px;
+  padding: 4px;
   transform: translateY(-50%);
   border: 0;
-  background: rgba(65, 65, 65, 0.75);
-  color: var(--c-white);
+  background: none;
+  color: #8a8a8a;
   cursor: pointer;
   z-index: 20;
+  transition: color var(--dur) var(--ease);
 }
 .arrow:hover {
-  background: var(--c-yellow);
   color: var(--c-ink);
 }
 .prev {

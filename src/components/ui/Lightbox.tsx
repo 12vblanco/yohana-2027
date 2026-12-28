@@ -51,8 +51,8 @@ export function Lightbox({ items, index, onChange }: Props) {
           <Img uri={item.uri} alt={item.alt} fit="contain" sizes="90vw" className={styles.img} eager />
           {(item.title || item.description) && (
             <figcaption className={styles.caption}>
-              {item.title && <strong>{item.title}</strong>}
-              {item.description && <p>{item.description}</p>}
+              {item.title && <strong className={styles.captionTitle}>{item.title}</strong>}
+              {item.description && <p className={styles.captionText}>{item.description}</p>}
             </figcaption>
           )}
         </figure>

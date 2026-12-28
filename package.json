@@ -16,6 +16,7 @@
     "shots": "node scripts/shoot-viewport.mjs",
     "wix:extract": "node scripts/extract-wix.mjs && node scripts/extract-extra.mjs",
     "content:build": "node scripts/build-content.mjs",
+    "assets:youtube": "node scripts/fetch-youtube-thumbs.mjs",
     "assets:fetch": "node scripts/fetch-assets.mjs"
   },
   "dependencies": {

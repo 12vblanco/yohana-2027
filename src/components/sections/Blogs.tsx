@@ -5,7 +5,7 @@ import styles from './Blogs.module.css';
 export function Blogs() {
   const { heading, items } = site.blogs;
   return (
-    <section className={styles.blogs} aria-labelledby="blogs-articles">
+    <section id="blogs-articles-section" className={styles.blogs} data-nav-tone="dark" aria-labelledby="blogs-articles">
       <div className={`stage ${styles.inner}`}>
         <h2 id="blogs-articles" className={styles.heading}>
           {heading}
@@ -15,14 +15,14 @@ export function Blogs() {
             const body = (
               <>
                 <div className={styles.media}>
-                  <Img uri={a.src} alt="" sizes="(max-width: 760px) 100vw, 454px" />
+                  <Img uri={a.src} alt="" sizes="(max-width: 760px) 100vw, 454px" className={styles.image} />
                 </div>
                 <h3 className={styles.title}>{a.title}</h3>
                 <p className={styles.desc}>{a.description}</p>
               </>
             );
             return (
-              <li key={a.title}>
+              <li key={a.title} className={styles.item}>
                 {a.href ? (
                   <a href={a.href} target="_blank" rel="noopener noreferrer" className={styles.card}>
                     {body}

@@ -12,9 +12,9 @@ export function MediaProduction() {
   const { heading, video, callout, designLayout, videos, photography } = site.mediaProduction;
   const bg = resolveMedia(AURORA);
   return (
-    <section className={styles.media} aria-labelledby="media-production">
+    <section id="media-production-section" className={styles.media} data-nav-tone="dark" aria-labelledby="media-production">
       <div className={styles.bg} style={bg ? { backgroundImage: `url(${bg.url(1280)})` } : undefined} aria-hidden="true" />
-      <StripHeader id="media-production" title={heading} video={video} />
+      <StripHeader tone="light" id="media-production" title={heading} video={video} />
 
       <div className={`stage ${styles.inner}`}>
         <Callout data={callout} className={styles.callout} />

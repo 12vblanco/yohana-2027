@@ -50,7 +50,7 @@
   left: -42px;
   top: -40px;
   bottom: -40px;
-  width: 3px;
+  width: var(--rule-w);
   background: var(--c-yellow);
 }
 
@@ -62,12 +62,12 @@
   margin-bottom: 1.85rem;
 }
 
-.text p {
+.paragraph {
   font-size: var(--fs-body);
   line-height: 1.4;
   color: var(--c-ink);
 }
-.text p + p {
+.paragraph + .paragraph {
   margin-top: 1.3em;
 }
 

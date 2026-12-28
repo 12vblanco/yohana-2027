@@ -8,8 +8,8 @@ import styles from './CaseStudy.module.css';
 export function CaseStudy() {
   const { heading, subtitle, abstract, image, button } = site.caseStudy;
   return (
-    <section className={styles.case} aria-labelledby="case-study">
-      <TornEdge color="var(--c-charcoal)" position="top" />
+    <section id="case-study-section" className={styles.case} data-nav-tone="dark" aria-labelledby="case-study">
+      <TornEdge color="var(--c-charcoal)" position="top" variant="ripped" />
       <div className={`stage ${styles.grid}`}>
         <h2 id="case-study" className={styles.heading}>
           {heading}
@@ -23,6 +23,7 @@ export function CaseStudy() {
           </Button>
         </div>
       </div>
+      <TornEdge color="var(--c-charcoal)" position="bottom" variant="ripped" />
     </section>
   );
 }

@@ -13,3 +13,34 @@
   bottom: -39px;
   transform: scaleY(-1);
 }
+
+.shape {
+}
+
+.ripped {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 56px;
+  z-index: 2;
+  pointer-events: none;
+  /* tight contact shadow + soft lift, as paper lying on the section beside it */
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35)) drop-shadow(0 5px 7px rgba(0, 0, 0, 0.18));
+}
+.ripped.bottom {
+  bottom: -55px;
+  transform: none;
+}
+/* flipped so the tear (and its shadow) faces up into the section above */
+.ripped.top {
+  top: -55px;
+  transform: scaleY(-1);
+}
+.fringe {
+  fill: rgba(236, 232, 224, 0.45);
+}
+.fibre {
+  fill: #ebe7df;
+}
+.sheet {
+}

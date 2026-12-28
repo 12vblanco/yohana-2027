@@ -25,14 +25,12 @@
   left: var(--rule-x);
   top: 0;
   bottom: 0;
-  width: 3px;
+  width: var(--rule-w);
   background: var(--c-yellow);
 }
 
 .callout {
   margin: -45px 29px 0 auto;
-  min-height: 166px;
-  width: 294px;
 }
 
 .subheading {
