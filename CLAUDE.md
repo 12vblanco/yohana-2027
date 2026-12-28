@@ -48,6 +48,9 @@ Built and QA'd locally (desktop + 390px mobile). Not pushed or deployed yet.
 - Responsive layout added (Wix had desktop-only).
 - 3D carousel / slideshow images open a lightbox with the Wix title + description (Wix showed no captions).
 - Background videos re-encoded to 540p and lazy-played. YouTube loads only on click (youtube-nocookie).
+- Added 2026-12-28 at Victor's request: animated signature logo, hero "watch video" modal, adaptive dot-nav colours
+  (`data-nav-tone` per section), carousel drag + autoplay (concepts runs the opposite way), looping masonry photo
+  strip, ripped-paper edges on the case study, talk cards at their image ratio with the Wix yellow hover panel.
 ### Open questions / offered, not done
 - "From Philippines to Scotland" blog card has no link on Wix.
 - The "Design Development Portfolio" button under *recent exhibitions* goes to the Napier profile (same as Wix). Should it be the Drive folder?

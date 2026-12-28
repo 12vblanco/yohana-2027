@@ -20,7 +20,7 @@ export function ExhibitionDesign() {
           <Callout data={callout} className={styles.callout} />
 
           <h3 className={styles.subheading}>{concepts.heading}</h3>
-          <Carousel3D items={concepts.items} label={concepts.heading} />
+          <Carousel3D items={concepts.items} label={concepts.heading} direction={-1} />
         </div>
       </div>
 

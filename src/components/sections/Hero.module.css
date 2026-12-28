@@ -19,6 +19,8 @@
   font-size: 1.125rem;
 }
 .name {
+  font-size: 30px;
+  margin-left: 0.8rem;
 }
 
 .signature {

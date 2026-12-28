@@ -1,4 +1,5 @@
-import { site } from '../../content';
+import type { CSSProperties } from 'react';
+import { resolveMedia, site } from '../../content';
 import type { OutlineNode } from '../../content/types';
 import { Callout } from '../ui/Callout';
 import { Img } from '../ui/Img';
@@ -17,6 +18,12 @@ function Outline({ nodes }: { nodes: OutlineNode[] }) {
   );
 }
 
+// each card takes its slide's own ratio so the whole image shows, uncropped
+const cardRatio = (uri: string) => {
+  const m = resolveMedia(uri);
+  return (m ? { '--ratio': `${m.width} / ${m.height}` } : {}) as CSSProperties;
+};
+
 export function Talks() {
   const { heading, callout, items } = site.talks;
   return (
@@ -28,8 +35,8 @@ export function Talks() {
         </h2>
         <ul className={styles.grid}>
           {items.map((t) => (
-            <li key={t.image} className={styles.card} tabIndex={0}>
-              <Img uri={t.image} alt={t.title} sizes="(max-width: 760px) 100vw, 429px" className={styles.image} fit="contain" />
+            <li key={t.image} className={styles.card} tabIndex={0} style={cardRatio(t.image)}>
+              <Img uri={t.image} alt={t.title} sizes="(max-width: 760px) 100vw, 429px" className={styles.image} />
               <div className={styles.details}>
                 <h3 className={`visually-hidden ${styles.title}`}>{t.title}</h3>
                 <p className={styles.host}>

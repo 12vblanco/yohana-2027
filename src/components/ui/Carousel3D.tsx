@@ -13,7 +13,29 @@ import styles from './Carousel3D.module.css';
  */
 const AUTOPLAY_MS = 3500;
 
-export function Carousel3D({ items, label }: { items: GalleryItem[]; label: string }) {
+// one shared clock for every carousel on the page, so they all turn on the same beat
+const tickers = new Set<() => void>();
+let clock = 0;
+function onTick(fn: () => void) {
+  tickers.add(fn);
+  if (!clock) clock = window.setInterval(() => tickers.forEach((t) => t()), AUTOPLAY_MS);
+  return () => {
+    tickers.delete(fn);
+    if (!tickers.size) {
+      window.clearInterval(clock);
+      clock = 0;
+    }
+  };
+}
+
+interface Props {
+  items: GalleryItem[];
+  label: string;
+  /** autoplay direction: 1 = next slide comes in from the right (rotates left), -1 = rotates right */
+  direction?: 1 | -1;
+}
+
+export function Carousel3D({ items, label, direction = 1 }: Props) {
   const [active, setActive] = useState(0);
   const [lightbox, setLightbox] = useState<number | null>(null);
   // drag distance in slide steps (fractional), null when not dragging
@@ -26,9 +48,8 @@ export function Carousel3D({ items, label }: { items: GalleryItem[]; label: stri
   useEffect(() => {
     if (n < 2 || paused || drag !== null || lightbox !== null) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const t = window.setInterval(() => setActive((a) => (a + 1) % n), AUTOPLAY_MS);
-    return () => window.clearInterval(t);
-  }, [n, paused, drag, lightbox]);
+    return onTick(() => setActive((a) => (a + direction + n) % n));
+  }, [n, paused, drag, lightbox, direction]);
 
   // signed (fractional while dragging) distance from the centre, wrapped around
   const offset = (i: number) => {

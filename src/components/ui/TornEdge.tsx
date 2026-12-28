@@ -27,10 +27,10 @@ function makeRip(seed: number) {
   const fringe: [number, number][] = [];
   for (const [x, y] of tear) {
     rim = Math.max(0.6, Math.min(6, rim + (rand() - 0.5) * 1.6));
-    if (rand() < 0.12) {
-      // a loose fibre: a thin spike
-      const len = 3 + rand() * 6;
-      fibre.push([x - 0.6, y + rim], [x, y + rim + len], [x + 0.6, y + rim]);
+    if (rand() < 0.05) {
+      // a loose fibre: a short, thin, leaning spike
+      const len = 1.5 + rand() * 3.5;
+      fibre.push([x - 0.4, y + rim], [x + (rand() - 0.5) * 3, y + rim + len], [x + 0.4, y + rim]);
     } else fibre.push([x, y + rim]);
     fringe.push([x, y + rim + 1 + rand() * 2.5]);
   }
