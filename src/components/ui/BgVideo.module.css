@@ -1,0 +1,20 @@
+.wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  max-width: none;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background: var(--grid-overlay);
+  opacity: 0.55;
+}

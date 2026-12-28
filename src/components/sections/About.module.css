@@ -1,0 +1,103 @@
+.about {
+  position: relative;
+  padding: 126px 0 105px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 251px 1fr;
+  column-gap: 84px;
+  padding-left: 81px;
+}
+
+.callout {
+  position: absolute !important;
+  right: 22px;
+  top: -195px;
+}
+
+.side {
+  padding-top: 28px;
+}
+
+.photo {
+  width: 251px;
+  height: 224px;
+  filter: grayscale(1);
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 58px;
+  gap: 14px 8px;
+  margin-top: 15px;
+}
+.wide {
+  grid-column: 1 / -1;
+}
+.cv {
+  padding: 0 6px;
+}
+
+/* yellow vertical rule between the two columns */
+.text {
+  position: relative;
+  max-width: 537px;
+}
+.text::before {
+  content: '';
+  position: absolute;
+  left: -42px;
+  top: -40px;
+  bottom: -40px;
+  width: 3px;
+  background: var(--c-yellow);
+}
+
+.heading {
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: 1.0625rem;
+  color: var(--c-black);
+  margin-bottom: 1.85rem;
+}
+
+.text p {
+  font-size: var(--fs-body);
+  line-height: 1.4;
+  color: var(--c-ink);
+}
+.text p + p {
+  margin-top: 1.3em;
+}
+
+@media (max-width: 860px) {
+  .about {
+    padding-top: 0;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    row-gap: 3rem;
+    padding-left: 0;
+  }
+  .callout {
+    position: relative !important;
+    right: auto;
+    top: -40px;
+    justify-self: end;
+    margin-bottom: -40px;
+  }
+  .side {
+    padding-top: 0;
+    justify-self: center;
+    width: 251px;
+  }
+  .text::before {
+    left: -1rem;
+    top: 0;
+    bottom: 0;
+  }
+  .text {
+    padding-left: 0.5rem;
+  }
+}

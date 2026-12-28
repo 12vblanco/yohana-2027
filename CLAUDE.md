@@ -1,0 +1,53 @@
+# Project notes (dev only — do not include in the client handover)
+
+Yohana Frias portfolio. A faithful Vite + React + TS rebuild of her Wix site
+(https://yohanarosalesfrias.wixsite.com/yohanafrias), hosted on Netlify. Next phase:
+upgrades from `context/upgrade-spec.md` + `context/upgrade-plan.md`. Workflow conventions: `CLAUDE-WORKFLOW.md`.
+
+Read at session start: `context/current-feature.md` (status), `context/project-overview.md` (structure),
+`context/coding-standards.md` (conventions).
+
+## Stack and commands
+- `npm run dev`: dev server. `npm run build`: validate content → tsc → vite build (must be green before commits).
+- `npm run lint`: oxlint. `npm run validate`: content check only.
+- `npm run preview` then `npm run check [url]`: Playwright smoke test (broken images, console errors, anchors,
+  carousel lightbox, video embed). External links are only warned about.
+- `npm run shots -- <url> <outDir> [w] [h]`: scrolling viewport screenshots (visual checks).
+- `npm run assets:fetch`: Wix media → `public/media/*.webp` + `src/content/media.json`. `node scripts/add-image.mjs <files>`: new local images.
+- Project skills: `add-content`, `optimize-media`, `visual-diff`, `deploy`, `new-section` (`.claude/skills/`).
+
+## Gotchas
+- Node `fetch` to bmitpglobalnetwork.org / napier.ac.uk times out from this machine (curl works). Inquirer returns 403 to bots. The link check only warns.
+- Wix originals for 2 images return 403 (broken on Wix too). They are listed in `KNOWN_MISSING` in `scripts/validate-content.mjs`.
+- `sharp().composite().resize()` resizes before compositing, so render the composite to a buffer first.
+
+## Content rules
+- Source of truth = the Wix site (extracted 2026-12-28 to `src/content/site.json`). Text is reproduced verbatim,
+  including her British spelling. Flag typos instead of fixing them.
+- Talk titles were transcribed from the slide images (Wix had none). Picked by Claude, not yet confirmed.
+- Not copied (licensed to Wix sites only): Wix stock media (`84770f_` page-background video, `0da768_` grid tile,
+  `11062b_` icons) and the Wix torn-edge divider shape. They are recreated in CSS/SVG instead.
+
+## Design tokens (`src/styles/tokens.css`). Taken from Wix computed styles, not yet approved by Yohana
+- Yellow `--c-yellow #ddd92a`, ink `--c-ink #414141`, paper `--c-paper #e1e1e1`, navy page bg `--c-navy #05053d`.
+- Type: Libre Baskerville (serif, self-hosted via @fontsource), Helvetica Neue stack (sans).
+- 980px centred stage, yellow vertical rule at `--rule-x: 39px`.
+
+## v1 clone
+### Status (2026-12-28)
+Built and QA'd locally (desktop + 390px mobile). Not pushed or deployed yet.
+### Deviations from Wix (picked by Claude, not yet confirmed)
+- Responsive layout added (Wix had desktop-only).
+- 3D carousel / slideshow images open a lightbox with the Wix title + description (Wix showed no captions).
+- Background videos re-encoded to 540p and lazy-played. YouTube loads only on click (youtube-nocookie).
+### Open questions / offered, not done
+- "From Philippines to Scotland" blog card has no link on Wix.
+- The "Design Development Portfolio" button under *recent exhibitions* goes to the Napier profile (same as Wix). Should it be the Drive folder?
+- Two missing images need re-supplying from Yohana.
+- Domain, analytics and the Netlify site name are undecided.
+
+## What the user rejected (don't repeat)
+- (none yet)
+
+## Client merges
+- (none yet)

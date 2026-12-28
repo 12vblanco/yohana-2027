@@ -1,0 +1,41 @@
+/* Design tokens extracted from the Wix site (computed styles + theme colours). */
+:root {
+  /* colour */
+  --c-yellow: #ddd92a;
+  --c-ink: #414141;
+  --c-ink-strong: #2f2e2e;
+  --c-black: #000;
+  --c-white: #fff;
+  --c-paper: #e1e1e1; /* about / exhibition design background */
+  --c-paper-light: #e8e6e6;
+  --c-grey-mid: #999997;
+  --c-navy: #05053d; /* talks / blogs background */
+  --c-purple-deep: #1b0038;
+  --c-charcoal: #414141; /* case study */
+
+  /* type */
+  --f-serif: 'Libre Baskerville', 'Baskerville', Georgia, serif;
+  --f-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  --fs-display: clamp(3.5rem, 8.75vw, 7.875rem); /* 126px hero */
+  --fs-title: clamp(2.75rem, 6.25vw, 5.625rem); /* 90px strip titles */
+  --fs-subtitle: clamp(2rem, 3.6vw, 3.25rem); /* 52px "floor plans" */
+  --fs-callout: 1.25rem; /* 20px */
+  --fs-lead: 1.125rem; /* 18px */
+  --fs-body: 0.9375rem; /* 15px */
+  --fs-small: 0.875rem; /* 14px */
+  --fs-nav: 0.75rem; /* 12px */
+
+  /* layout: Wix used a 980px stage centred in the viewport */
+  --stage: 980px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --rule-x: 39px; /* yellow vertical rule offset inside the stage */
+
+  /* motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur: 400ms;
+
+  /* halftone grid overlay used on hero + strip headers (recreated in CSS) */
+  --grid-overlay: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.35) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0 1px, transparent 1px 3px);
+}

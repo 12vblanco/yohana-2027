@@ -1,0 +1,919 @@
+{
+  "meta": {
+    "title": "Yohana Frias | Exhibition Designer",
+    "description": "Yohana Frias is a collaborative exhibition designer passionate about arts, culture, and museums. MA Heritage and Exhibition Design (Edinburgh Napier), British Museum ITP fellow.",
+    "name": "Yohana Frias",
+    "email": "yohanarosalesfrias@gmail.com",
+    "instagram": "http://instagram.com/yohanafrias23"
+  },
+  "nav": [
+    {
+      "id": "introduction",
+      "label": "Introduction"
+    },
+    {
+      "id": "exhibition-design",
+      "label": "Exhibition Design"
+    },
+    {
+      "id": "media-production",
+      "label": "Media Production"
+    },
+    {
+      "id": "talks-workshops",
+      "label": "Talks & Workshops"
+    },
+    {
+      "id": "blogs-articles",
+      "label": "Blogs & Articles"
+    },
+    {
+      "id": "case-study",
+      "label": "Case Study"
+    },
+    {
+      "id": "contact",
+      "label": "Contact Me"
+    }
+  ],
+  "hero": {
+    "intro": "Hiya, Yohana here! I am a collaborative exhibition designer passionate about arts, culture, and museums!",
+    "headline": "Let’s make exhibitions.",
+    "video": "ff0023_90944107d27a406b95d1bbcca78a2863"
+  },
+  "about": {
+    "heading": "ABOUT ME",
+    "callout": {
+      "title": "I am a Designer, not an Artist.",
+      "body": "I put the client’s needs ahead of my personal style, adapt designs to what individuals and institutions require, and value collaboration and compromise. That has let me deliver client-focused designs for exhibitions ranging from ethnology and archaeology to fine arts and natural history."
+    },
+    "photo": {
+      "src": "ff0023_ab51bccaf89541c4bf34864a86906a2b~mv2.jpg",
+      "alt": "Portrait of Yohana Frias"
+    },
+    "paragraphs": [
+      "I believe museum exhibitions can change people: you walk in curious and leave with something that follows you home.",
+      "I’ve spent 11 years on curatorial teams, and I started as a passionate researcher who did everything under the sun. Field research and writing? Yes. Securing loans and transport permits? Why not. Preventive maintenance of objects? Sure. Design and layout? Loved it. Sewing textile bolsters, drilling mounts, changing light bulbs, and positioning track lights? Learned all of it. On opening day I literally rolled out the red carpet, then gave the talk and tour, photodocumenting the whole thing too.",
+      "Inspired by museums in the UK and across Europe, I later went back to school and earned an MA in Heritage and Exhibition Design from Edinburgh Napier University, with distinction. I am also a fellow of the British Museum International Training Programme. I lead a team of six in the exhibitions division of the National Museum of the Philippines and have contributed to 46 local and international exhibitions. Knowing the whole process, from the first field notes to opening day, shapes how I lead.",
+      "I’m looking for my next chapter. Got a story that deserves a room of its own? Let’s talk."
+    ],
+    "links": {
+      "itp": {
+        "label": "British Museum ITP Bio",
+        "href": "https://www.bmitpglobalnetwork.org/our-fellows/education/ma-yohana-rosales-frias/"
+      },
+      "cv": {
+        "label": "CV",
+        "href": "/docs/yohana-frias-cv.pdf"
+      },
+      "napier": {
+        "label": "Edinburgh Napier University Profile",
+        "href": "https://www.napier.ac.uk/courses/study-areas/design-photography-and-advertising/ma-yohana-frias"
+      },
+      "portfolio": {
+        "label": "Design Development Portfolio",
+        "href": "https://drive.google.com/drive/folders/1LO8CoMOEbjc0822_6l4rJ3A3f1iB-Lyd?usp=drive_link"
+      }
+    }
+  },
+  "exhibitionDesign": {
+    "heading": "Exhibition Design",
+    "video": "ff0023_14c4574d337346c0bb26889fee3778f7",
+    "floorPlans": {
+      "heading": "floor plans",
+      "items": [
+        {
+          "src": "ff0023_5306172cfca94879b8f1f47fa105242b~mv2.jpg",
+          "w": 4961,
+          "h": 3508,
+          "title": "St. Kilda Exhibition Proposal - Exterior",
+          "description": "Drawing inspiration from the building’s angled ceiling, I adopted a skewed style for the signages. The wooden footpath leads visitors to the exhibition’s starting point at the back of the building. A glass roof structure serves as a shelter from the expected rain and provides a gradual transition into the exhibition space. Along the path, visitors can read quotations which sets up the theme “Islands Out of Time.”"
+        },
+        {
+          "src": "ff0023_cccbf2f773e346d193bd288f0e544381~mv2.jpg",
+          "w": 4961,
+          "h": 3508,
+          "title": "St. Kilda Exhibition Proposal - Themes",
+          "description": "The exhibition’s colour palette is intentionally restrained, with only subtle variations to unify the visual experience. The materials used are based both on the building’s outside architecture (wood, dark paint, glass) and on the island landscape (grass and stone). This mix of modern elements with timeworn, weathered objects serves as a constant reminder of the exhibition’s central theme—St. Kilda’s existence as an anachronism in the modern world."
+        },
+        {
+          "src": "ff0023_e2247d7573904a22a6b03484daeb0d3c~mv2.jpg",
+          "w": 4961,
+          "h": 3508,
+          "title": "St. Kilda Exhibition Proposal - Mood Map and Visitor Flow",
+          "description": "Each section is curated to evoke a specific mood, categorized as curiosity, learning, or emotion. These moods vary in intensity, intentionally guiding visitors through a spectrum of emotions. The mapped visitor flow considers the optimal pace of movement through each section, particularly those with interactives. This design aims to prevent congestion within the limited space and ensure a smooth progression of visitors in and out of the exhibition."
+        },
+        {
+          "src": "ff0023_00d8adea8acd45609c073eb69ba9eba9~mv2.jpg",
+          "w": 4961,
+          "h": 3508,
+          "title": "St. Kilda Exhibition Proposal - Interactives",
+          "description": "In keeping with the exhibition’s ambiance, I sought to incorporate subtle interactive elements that are designed to be unobtrusive, allowing visitors to immerse themselves in the stories without excessive physical movement. To cater to diverse learning styles, I employed a blend of analog and digital interactives. While digital interactives offer space efficiency and conceptual versatility, I recognized the need for tactile interactions to ground the exhibition experience in reality."
+        },
+        {
+          "src": "ff0023_8c4ab2815ebc46f2b004b924de96bd65~mv2.png",
+          "w": 3508,
+          "h": 2480,
+          "title": "Black Rain Exhibition Proposal - Thematic Plan and Visitor Flow",
+          "description": "In this floor plan, I had to plan a visitor flow based on the existing spaces in Barnton Bunker. This includes deciding the sub themes and sections and where in the layout should they be placed to manage a smooth and continuous visitor movement."
+        },
+        {
+          "src": "ff0023_e5afae739acc47bd80428060acf8c8e2~mv2.png",
+          "w": 3508,
+          "h": 2480,
+          "title": "Black Rain Exhibition Proposal - Thematic Plan and Visitor Flow",
+          "description": "Another challenge of creating a visitor flow is the space mapping of the story such as at which point in the route does the narrative escalate or build up to its climax. Stops are also planned efficiently to avoid bottlenecks in the space."
+        },
+        {
+          "src": "ff0023_8722f392c2684193bd4121ff94d7d982~mv2.png",
+          "w": 3508,
+          "h": 2480,
+          "title": "Black Rain Exhibition Proposal - Thematic Plan and Visitor Flow",
+          "description": "Alongside the layout of the visitor flow, I also came up with themes and sub themes based on research. Space mapping also entails closing off branching paths and other rooms to create a more streamlined visitor flow."
+        }
+      ]
+    },
+    "callout": {
+      "title": "Work from Home?",
+      "body": "My institution, based in Manila, has more than 20 regional museums across the country. I have designed several exhibitions for them without visiting the spaces, and the installations still fitted well. On another project, I inspected and measured the site myself, then oversaw installation remotely. I work effectively both on-site and remotely, and adapt to each project’s requirements."
+    },
+    "concepts": {
+      "heading": "concepts",
+      "items": [
+        {
+          "src": "ff0023_bf9956152cd1413687fa272148e5fb6c~mv2.jpg",
+          "w": 1376,
+          "h": 768,
+          "title": "[Ongoing Project]",
+          "description": "In this ongoing project for a private museum, I proposed a minimalist design of the lobby (seen here) and gallery and also provided curation services to transform the client's research into thematic narratives that can coincide with the spatial requirements of the gallery."
+        },
+        {
+          "src": "ff0023_736506517476402b90331c2c638597d8~mv2.jpg",
+          "w": 935,
+          "h": 661,
+          "title": "[Ongoing Project]",
+          "description": "In this ongoing project for a private museum, I proposed a minimalist design of the lobby and gallery (seen here) and also provided curation services to transform the client's research into thematic narratives that can coincide with the spatial requirements of the gallery."
+        },
+        {
+          "src": "ff0023_cba882b1ccd743c398c806a913d0061b~mv2.png",
+          "w": 1376,
+          "h": 768,
+          "title": "[Ongoing Project]",
+          "description": "In this ongoing project for a private museum, I proposed a minimalist design of the lobby and gallery (seen here) and also provided curation services to transform the client's research into thematic narratives that can coincide with the spatial requirements of the gallery."
+        },
+        {
+          "src": "ff0023_da470f4bf8b344efbd097d73a8653c9d~mv2.png",
+          "w": 3508,
+          "h": 2480,
+          "title": "Black Rain Exhibition - A Righteous War",
+          "description": "This exhibition discusses the causes and effects of WWII and the Cold War at the Barnton Bunker site museum in Edinburgh. The theatre room explains how the war was viewed as a righteous crusade to prevent more casualties. It ends with the atomic bomb's flash of light and when visitors leave, they see a shadow of themselves left in the theatre, a reference to the shadows etched in stone."
+        },
+        {
+          "src": "ff0023_09c7eb69206242c586ab6bfca3cdbc1c~mv2.png",
+          "w": 3508,
+          "h": 2480,
+          "title": "Black Rain Exhibition - Barnton Bunker",
+          "description": "This exhibition discusses the causes and effects of WWII and the Cold War at the Barnton Bunker site museum in Edinburgh. This interactive timeline shows the role of Barnton Bunker through the years of the second world war  and cold war. When a button is pressed in the interactive screen, LED lights light up the prints on glass to highlight each period of the bunker's history."
+        },
+        {
+          "src": "ff0023_9d424624638a4eceb1157e6abcc7190d~mv2.png",
+          "w": 3508,
+          "h": 2480,
+          "title": "Black Rain Exhibition -- Tunnel of Explosions",
+          "description": "This exhibition explores the causes and effects of WWII and the Cold War at the Barnton Bunker site museum in Edinburgh. The tunnel at the start of the exhibition shows colorful, almost art-like and deceivingly beautiful explosions without sound, preparing visitors for an immersive exhibition they are about to see."
+        },
+        {
+          "src": "ff0023_10112242cb08413b9d2504c772799405~mv2.png",
+          "w": 3508,
+          "h": 2480,
+          "title": "Black Rain Exhibition - Effects on the Landscape",
+          "description": "This exhibition discusses the causes and effects of WWII and the Cold War at the Barnton Bunker site museum in Edinburgh. The massive effect of the bomb is unflinchingly shown to visitors through an immersive 360 display that changes based in visitor's interactions on the screen."
+        },
+        {
+          "src": "ff0023_a75a248670c8497aab9bbc809644164e~mv2.png",
+          "w": 3508,
+          "h": 2480,
+          "title": "Black Rain Exhibition - Crime Against Humanity",
+          "description": "This exhibition explores the causes and effects of WWII and the Cold War at the Barnton Bunker site museum in Edinburgh. In this section of the exhibition, survivors of the bomb narrate their own experiences through audio clips that visitors can listen to."
+        },
+        {
+          "src": "ff0023_ff51d7b9f5e144529a5454d361ecff3d~mv2.png",
+          "w": 3508,
+          "h": 2480,
+          "title": "Black Rain Exhibition - Black Rain",
+          "description": "This exhibition discusses the causes and effects of WWII and the Cold War at the Barnton Bunker site museum in Edinburgh. Rain Room (experiential art installation by Random International) allows visitors to the installation to walk through a downpour without getting wet. Visitors can walk around the statues representing victims of the nuclear fallout."
+        },
+        {
+          "src": "ff0023_8ac0816425814baca7d59dd62c0049d7~mv2.png",
+          "w": 800,
+          "h": 450,
+          "title": "Weaving in Antique Exhibition -- Title",
+          "description": "This ethnographic exhibition was done in collaboration with the Ethnology Division and with a branch museum in the provinces. An object list was given to me, and I followed the recommended subthemes to group the collections. I created the overall design and presentation, including the display systems, colour palettes, text panel designs, and lighting."
+        },
+        {
+          "src": "ff0023_f65fd5288a274cfea2e743e6df289a77~mv2.png",
+          "w": 800,
+          "h": 450,
+          "title": "Weaving in Antique Exhibition -- Section",
+          "description": "This ethnographic exhibition was done in collaboration with the Ethnology Division and with a branch museum in the provinces. I designed the exhibition with dramatic lighting and a two-tone background colour scheme to emphasise and complement the colourful textiles."
+        }
+      ]
+    },
+    "recent": {
+      "heading": "recent exhibitions",
+      "items": [
+        {
+          "src": "ff0023_ccccf4083c244ba28c01b41a40cd4793~mv2.jpg",
+          "w": 2048,
+          "h": 1152,
+          "title": "Paghabul sa Antique | Old Provincial Capitol, San Jose de Buenavista, Antique Philippines",
+          "description": "In partnership with ethnology researchers, I designed the whole exhibition from concept, object mounting, down to the graphics."
+        },
+        {
+          "src": "ff0023_b8abce0417ee4dadb16ddcabeeda8977~mv2.jpg",
+          "w": 6063,
+          "h": 3414,
+          "title": "Paghabul sa Antique | Old Provincial Capitol, San Jose de Buenavista, Antique Philippines",
+          "description": "In partnership with ethnology researchers, I designed the whole exhibition from concept, object mounting, down to the graphics."
+        },
+        {
+          "src": "ff0023_f41df60c598d4d35bfb9ce99a2667fba~mv2.jpg",
+          "w": 4032,
+          "h": 2268,
+          "title": "The Living Shores of Marinduque | National Museum of the Philippines Marinduque, Philippines",
+          "description": "Contributed to the art direction and supervision of the two-week installation."
+        },
+        {
+          "src": "ff0023_736a645297e14f5db80fdaae49594b86~mv2.jpg",
+          "w": 3936,
+          "h": 2624,
+          "title": "Sierra Tierra Costa | National Museum of the Philippines Baler",
+          "description": "Provided the art direction and supervised the graphic design and one-month installation on-site. Please see the video linked for an in-depth exploration of the design concept."
+        },
+        {
+          "src": "ff0023_e5354312b6d54d8fbc234428bf59410a~mv2.jpg",
+          "w": 4248,
+          "h": 2840,
+          "title": "Cruce de Caminos | National Museum of the Philippines Baler",
+          "description": "Provided the art direction and supervised the graphic design and one-month installation on-site. Please see the video linked for an in-depth exploration of the design concept."
+        },
+        {
+          "src": "ff0023_9ab325dcb388466798f8ca8188b70927~mv2.jpg",
+          "w": 2048,
+          "h": 1152,
+          "title": "Aklan Piña Traveling Exhibition | Embassy of the Philippines in Rome, Italy",
+          "description": "This textile traveling exhibition started in 2017, and has toured Europe and Asia. I contributed to the logistics preparation, design of printed and digital media, on-site installation, and conduct of guided tours and embroidery lectures and workshops in Lisbon, Japan, Thailand, and in Rome. \n\nSee the video link for the timelapse of the installation in Rome."
+        },
+        {
+          "src": "ff0023_124f67a83d1d4406a6db8ccc2fefa925~mv2.jpg",
+          "w": 1440,
+          "h": 1080,
+          "title": "Ancient Cebu and Its Archaeological Heritage | National Museum of the Philippines Cebu",
+          "description": "Provided the art direction and supervised the two-weeks installation on-site. Here, I applied design ideas learned when visiting museums abroad. Inspirations include the Hieroglyphs gallery of The British Museum (reflective flooring) and the National Galleries of Scotland (use of banners)."
+        },
+        {
+          "src": "ff0023_384d31591e104494a641eb75b10544b8~mv2.jpg",
+          "w": 1440,
+          "h": 1080,
+          "title": "Ancient Cebu and Its Archaeological Heritage",
+          "description": "Provided the art direction and supervised the installation on-site. The scrims were then added for a dash of color to the overall black and silver palette, which complemented the elegant look we envisioned. A big hand to my colleagues for the execution of the design, and to our Archaeology Division exhibition team for further improving the mounting systems originally proposed. There are still areas for refinement, but I’m glad the look we wanted was achieved within the short timeframe we had."
+        },
+        {
+          "src": "ff0023_60c434b130b44dc4abd8bc46c3b1adf3~mv2.jpeg",
+          "w": 9504,
+          "h": 5344,
+          "title": "Ani: Our Assets, Natural Heritage, and Cultural Identity | National Museum of Natural History",
+          "description": "Contributed to the art direction of the exhibition and supervised the graphic design."
+        },
+        {
+          "src": "ff0023_79026e899c8347d392901d0cf04bd439~mv2.jpeg",
+          "w": 9504,
+          "h": 5344,
+          "title": "Ani: Our Assets, Natural Heritage, and Cultural Identity | National Museum of Natural History",
+          "description": "Contributed to the art direction of the exhibition and supervised the graphic design."
+        },
+        {
+          "src": "ff0023_418e3517bc3e45f2be580f5f12b6b4bc~mv2.png",
+          "w": 1823,
+          "h": 1373,
+          "title": "Encuentros: Tracing Philippine-Spanish Connections",
+          "description": "An exhibition I implemented with a team of designers and architects. I provided the art direction, and headed the installation of the exhibition on-site at the National Museum of the Philippines Baler, Aurora."
+        },
+        {
+          "src": "ff0023_b1bc2b40085348869308258d7863b48a~mv2.jpg",
+          "w": 2814,
+          "h": 1758,
+          "title": "Inamuhun: The Natural and Cultural Heritage of Batanes",
+          "description": "In this exhibition in Northern Philippines, I was involved in the design of the overall exhibition, display systems, printed materials, and installation on-site."
+        },
+        {
+          "src": "ff0023_e98a3cc24d1043efbb388beac9583f08~mv2.jpg",
+          "w": 2943,
+          "h": 2085,
+          "title": "Inamuhun: The Natural and Cultural Heritage of Batanes",
+          "description": "Designing the text panels for this exhibition was such a challenge because of the required bilingual layout to cater to the local language of Northern Philippines as well as English, the second official language of my country."
+        }
+      ]
+    },
+    "portfolio": {
+      "label": "Design Development Portfolio",
+      "href": "https://www.napier.ac.uk/courses/study-areas/design-photography-and-advertising/ma-yohana-frias"
+    }
+  },
+  "mediaProduction": {
+    "heading": "Media Production",
+    "video": "ff0023_c5a524d5a3864355ada90b9368555c15",
+    "callout": {
+      "title": "Bilingual Layouts",
+      "body": "I developed my expertise in bilingual layout design by creating information panels for provincial museums. I pair local languages with English and design each panel so the second language adds to the layout instead of simply repeating it. The result is a cohesive, informative display that respects linguistic diversity and still looks good."
+    },
+    "designLayout": {
+      "heading": "design and layout",
+      "galleries": [
+        [
+          {
+            "src": "ff0023_3124bf13d3df4677b16dfbd05a69bfc4~mv2.png",
+            "w": 4938,
+            "h": 4000,
+            "title": "Brochures",
+            "description": "I designed the branding and overall layout of the brochures for the National Museum of the Philippines."
+          },
+          {
+            "src": "ff0023_ee8b243f4080423f85068f851284f8a4~mv2.png",
+            "w": 7680,
+            "h": 4969,
+            "title": "Colouring Bookmarks",
+            "description": "Featuring objects from the National Ethnographic Collection, these bookmarks were used as part of a free educational activity to the visitors of the National Museum of the Philippines."
+          },
+          {
+            "src": "ff0023_1a687b9077774364809525b351f86474~mv2.png",
+            "w": 7680,
+            "h": 4969,
+            "title": "Colouring Bookmarks",
+            "description": "Featuring objects from the National Ethnographic Collection, these bookmarks were used as part of a free educational activity to the visitors of the National Museum of the Philippines."
+          },
+          {
+            "src": "ff0023_12d038d2021f4178949ca9bcf2b085a4~mv2.png",
+            "w": 7680,
+            "h": 4969,
+            "title": "Bookmarks for Sale",
+            "description": "These bookmarks are part of a proposal for the National Museum of the Philippines official merchandise."
+          },
+          {
+            "src": "ff0023_ebf97946e27b443293a6d2d1e70307ce~mv2.png",
+            "w": 2508,
+            "h": 1693,
+            "title": "Banners",
+            "description": "I designed banners for the visitor lobby either featuring exhibitions currently on display or as a set of guidelines before they start their journey at the museum."
+          }
+        ],
+        [
+          {
+            "src": "ff0023_fa6ca1a3900f4e908eb45f08c142eafa~mv2.png",
+            "w": 968,
+            "h": 911,
+            "title": "Text Panels and Posters",
+            "description": "Rather than creating identical panels, the bilingual layout uses contrasting elements to distinguish language sections while maintaining overall cohesion. Colour schemes are inverted between panels, and image placements are diversified to break monotony and encourage visual exploration. Despite these variations, unity is preserved through consistent use of geometric elements, balanced symmetry and asymmetry, and repeated visual motifs."
+          },
+          {
+            "src": "ff0023_b93997dbf1eb416f8d3f7578131ab9f8~mv2.jpg",
+            "w": 2048,
+            "h": 1706,
+            "title": "Text Panels and Posters",
+            "description": "I make maps for exhibitions or for social media posts marking events in the Philippines."
+          },
+          {
+            "src": "ff0023_f5df16b3e46d459aafa64630bbc28d9a~mv2.jpg",
+            "w": 2048,
+            "h": 1638,
+            "title": "Text Panels and Posters",
+            "description": "Some social media posts feature collections from the museum, and I have to make a poster that is eye-catching without displacing the object from its context."
+          },
+          {
+            "src": "ff0023_57e349ca092d4f089c31d47f316422e2~mv2.jpg",
+            "w": 1800,
+            "h": 1509,
+            "title": "Text Panels and Posters",
+            "description": "In this poster, I highlighted the artistic and ornate details of brass collections from the National Ethnographic Collection."
+          },
+          {
+            "src": "ff0023_3821be90d7ca4300a83d1bc2081f4fad~mv2.png",
+            "w": 1343,
+            "h": 949,
+            "title": "Text Panels and Posters",
+            "description": "Designing bilingual layouts is a skill I developed when collaborating with branch museums in provinces in the Philippines where their local language is displayed alongside English, the second official language of the country."
+          }
+        ]
+      ]
+    },
+    "videos": {
+      "heading": "video production",
+      "items": [
+        {
+          "youtubeId": "SI-1fsmZJA4",
+          "title": "Exhibition Teaser - Batanes Regional Museum"
+        },
+        {
+          "youtubeId": "RbzqV5EzbbM",
+          "title": "Mother Tongue Exhibition at Edinburgh Napier University"
+        },
+        {
+          "youtubeId": "5-0282lbeR8",
+          "title": "Design Fiction - RETROSPECS"
+        },
+        {
+          "youtubeId": "QLetJd1OQeY",
+          "title": "Exhibition Teaser - Bugasong to Barcelona | Iloilo Regional Museum"
+        },
+        {
+          "youtubeId": "0p4zCVqL2iI",
+          "title": "Cinematography Practice - Quezon Province"
+        },
+        {
+          "youtubeId": "4ZrEw_N1H4k",
+          "title": "Virtual Tour of the \"Binodbodan and Pinilian: Shared Textile Traditions among the Cordillera People\""
+        }
+      ]
+    },
+    "photography": {
+      "heading": "photography",
+      "items": [
+        {
+          "src": "ff0023_27a63a4133734d8d8f7bc183e5364e6b~mv2.png",
+          "w": 3825,
+          "h": 2882,
+          "alt": "The Louvre, Paris"
+        },
+        {
+          "src": "ff0023_b69e12bd3476442e8f85fb4cb91472ee~mv2.png",
+          "w": 3932,
+          "h": 3023,
+          "alt": "Eiffel Tower, Paris"
+        },
+        {
+          "src": "ff0023_2f00945a8d944350a513fb0b85279164~mv2.jpg",
+          "w": 2048,
+          "h": 1365,
+          "alt": "Scenes from the Feast of the Black Nazarene, Philippines"
+        },
+        {
+          "src": "ff0023_9e7fed40f55849ce857e211b940dd5af~mv2.jpg",
+          "w": 2048,
+          "h": 1370,
+          "alt": "\"Coastal Blackboard,\" Philippines"
+        },
+        {
+          "src": "ff0023_bcf24f7b8d154d068bcb31f6424cf33e~mv2.jpg",
+          "w": 2048,
+          "h": 1365,
+          "alt": "\"Journey of Triumphs and Milestones,\" Philippines"
+        },
+        {
+          "src": "ff0023_b97f7d224aa44cd99d12a03a7af9505c~mv2.jpg",
+          "w": 1620,
+          "h": 1080,
+          "alt": "\"Caged Peace,\" Berwick-upon-Tweed"
+        },
+        {
+          "src": "ff0023_dd7fa22ef873459384a692bab83e3fca~mv2.png",
+          "w": 4030,
+          "h": 2758,
+          "alt": "Arc de Triomphe du Carrousel, Paris"
+        },
+        {
+          "src": "ff0023_71d4bfd2a3c64b1f8d63c02f88c78099~mv2.png",
+          "w": 4032,
+          "h": 3024,
+          "alt": "The Louvre, Paris"
+        },
+        {
+          "src": "ff0023_00a51e77c0984db7a6cb319d5dc1d257~mv2.jpg",
+          "w": 5802,
+          "h": 3696,
+          "alt": "Underground Tube, London"
+        },
+        {
+          "src": "ff0023_69887d37c18642a7974c15129df5976d~mv2.jpg",
+          "w": 3508,
+          "h": 2480,
+          "alt": "Universal Studios, Osaka"
+        },
+        {
+          "src": "ff0023_508044182601447ca4c4eec8517e0452~mv2.jpeg",
+          "w": 982,
+          "h": 736,
+          "alt": "The Highlands, Scotland"
+        },
+        {
+          "src": "ff0023_1131935ad5104951a8a4eb9b3c877950~mv2.jpeg",
+          "w": 1024,
+          "h": 768,
+          "alt": "Aurora Borealis, Edinburgh"
+        },
+        {
+          "src": "ff0023_7e7502cbf2a24ea7bca761e93c6cb46b~mv2.jpeg",
+          "w": 1620,
+          "h": 1080,
+          "alt": "Hálsanefshellir basaltic columns, Iceland"
+        },
+        {
+          "src": "ff0023_bbf3b72c87d24792bf6766922b2b3ef0~mv2.jpeg",
+          "w": 1620,
+          "h": 1080,
+          "alt": "Vatnajökull Glacier, Iceland"
+        },
+        {
+          "src": "ff0023_0a607715b3bb47d3a3dd3c2ee04b3c09~mv2.jpeg",
+          "w": 1620,
+          "h": 1080,
+          "alt": "Vatnajökull Glacier, Iceland"
+        },
+        {
+          "src": "ff0023_9dbd2740308a444b9806d1aea67b2156~mv2.jpg",
+          "w": 5208,
+          "h": 3894,
+          "alt": "St. Pancras Station, London"
+        },
+        {
+          "src": "ff0023_cceaf219a2db4764a947ccc43a180b95~mv2.jpeg",
+          "w": 1086,
+          "h": 724,
+          "alt": "San Marco docks, Venice"
+        },
+        {
+          "src": "ff0023_9fbc464668984688973b484a54e68d51~mv2.jpg",
+          "w": 3508,
+          "h": 2480,
+          "alt": "ZSL Zoo, London"
+        },
+        {
+          "src": "ff0023_c731c785fc034173915b10986ab39762~mv2.jpg",
+          "w": 2592,
+          "h": 3872,
+          "alt": "\"Animals have Souls,\" Philippines"
+        }
+      ]
+    }
+  },
+  "talks": {
+    "heading": "Talks & Workshops",
+    "callout": {
+      "title": "From Concept\nto Gallery...",
+      "body": "I have experienced the entire exhibition process, including planning, research, curation, inventory and documentation, conservation, logistics, design, media production, installation, and educational programming. Having a holistic first-hand knowledge enables me to anticipate needs and act effectively at every stage, from concept to launch."
+    },
+    "items": [
+      {
+        "title": "Museum Interpretation: Technological and Practical Approaches",
+        "image": "ff0023_532eb47f21af4bfe83cf7ee990b20fe4~mv2.png",
+        "host": "Mindanao Association of Museums",
+        "hostLabel": "Host",
+        "outline": [
+          {
+            "text": "What is an exhibition?",
+            "children": [
+              {
+                "text": "Types of exhibitions at the NMP"
+              }
+            ]
+          },
+          {
+            "text": "Our Exhibition Process"
+          },
+          {
+            "text": "What is Museum Interpretation?",
+            "children": [
+              {
+                "text": "Interpretation is…"
+              },
+              {
+                "text": "Forms of Interpretation"
+              }
+            ]
+          },
+          {
+            "text": "What is Audience Engagement?",
+            "children": [
+              {
+                "text": "Learning Styles"
+              },
+              {
+                "text": "Layering in Exhibition Design"
+              },
+              {
+                "text": "Measuring Engagement"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Museum Interpretation through Exhibition Media",
+        "image": "ff0023_2d0a25eb3c764764a13b49c69913f85c~mv2.png",
+        "host": "National Museum of the Philippines",
+        "hostLabel": "Host",
+        "outline": [
+          {
+            "text": "The MPS Section",
+            "children": [
+              {
+                "text": "Who are we?"
+              },
+              {
+                "text": "What do we do?"
+              }
+            ]
+          },
+          {
+            "text": "Interpretation through Media",
+            "children": [
+              {
+                "text": "Museum Interpretation"
+              },
+              {
+                "text": "Forms of Interpretation"
+              },
+              {
+                "text": "Our Design Process"
+              }
+            ]
+          },
+          {
+            "text": "But why Interpret?",
+            "children": [
+              {
+                "text": "Engagement"
+              },
+              {
+                "text": "Accessibility"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Exhibition Design: Experiences in the UK through grants from The British Museum and Museum Foundation",
+        "image": "ff0023_ab152c0760154048930150b74fb44a48~mv2.png",
+        "host": "Alliance of Greater Manila Area Museums",
+        "hostLabel": "Host",
+        "outline": [
+          {
+            "text": "The British Museum International Training Programme",
+            "children": [
+              {
+                "text": "2018 Annual Programme"
+              },
+              {
+                "text": "2022 Leadership Training and MA Conference"
+              },
+              {
+                "text": "2023-2024 Conferences and Workshops"
+              }
+            ]
+          },
+          {
+            "text": "Edinburgh Napier University –\n\tMA Heritage and Exhibition Design"
+          },
+          {
+            "text": "Why Exhibition Design?"
+          }
+        ]
+      },
+      {
+        "title": "Developing a Visual Style for Exhibitions",
+        "image": "ff0023_9b0cebbe16244eebb01827aa7511f22e~mv2.png",
+        "host": "National Museum of the Philippines",
+        "hostLabel": "Host",
+        "outline": [
+          {
+            "text": "Media Production at the NMP",
+            "children": [
+              {
+                "text": "Our Design Process"
+              }
+            ]
+          },
+          {
+            "text": "Art Direction",
+            "children": [
+              {
+                "text": "Exhibition Primer"
+              },
+              {
+                "text": "Style Guide"
+              },
+              {
+                "text": "Visual Identity Manual"
+              }
+            ]
+          },
+          {
+            "text": "Design Development Workshop"
+          }
+        ]
+      },
+      {
+        "title": "How to Make Effective Exhibition Text Layouts",
+        "image": "ff0023_d7d5b89bafdf435a8d7ef3c141ffdd84~mv2.png",
+        "host": "University of the Philippines Los Baños",
+        "hostLabel": "Host",
+        "outline": [
+          {
+            "text": "Exhibition Process"
+          },
+          {
+            "text": "Media Components of an Exhibition"
+          },
+          {
+            "text": "Key Principles of a Good Layout"
+          },
+          {
+            "text": "Layout Process"
+          },
+          {
+            "text": "Layout Tools"
+          }
+        ]
+      },
+      {
+        "title": "Conceptualization of Photography Exhibitions under the Visual Anthropology Program",
+        "image": "ff0023_f69470e67b9c459cae7e0ea3f4e47f27~mv2.png",
+        "host": "National Museum of the Philippines",
+        "hostLabel": "Host",
+        "outline": [
+          {
+            "text": "Conceptualisation and Planning"
+          },
+          {
+            "text": "Collection Management"
+          },
+          {
+            "text": "Exhibition Layout"
+          },
+          {
+            "text": "Fabrication and Installation"
+          },
+          {
+            "text": "Corollary Talks and Activities"
+          }
+        ]
+      },
+      {
+        "title": "Exhibition Design 01",
+        "image": "ff0023_fda3194907da4ff597aa8f0fd2b251b1~mv2.png",
+        "host": "The British Museum, Norfolk Museums Service, Brightwoods School Philippines",
+        "hostLabel": "Hosts",
+        "outline": [
+          {
+            "text": "Introduction to the National Museum (NMP)"
+          },
+          {
+            "text": "What is an exhibition?"
+          },
+          {
+            "text": "Types of an exhibition at the NMP"
+          },
+          {
+            "text": "Elements of an exhibition"
+          },
+          {
+            "text": "Exhibition process at the NMP"
+          }
+        ]
+      },
+      {
+        "title": "Museum Interpretation & Audience Engagement",
+        "image": "ff0023_0b5e5734b51144a99168d90ca1790e28~mv2.png",
+        "host": "National Museum of the Philippines",
+        "hostLabel": "Host",
+        "outline": [
+          {
+            "text": "The British Museum International Training Programme (BM ITP)"
+          },
+          {
+            "text": "Museum Interpretation"
+          },
+          {
+            "text": "Audience Research"
+          },
+          {
+            "text": "Audience Involvement"
+          },
+          {
+            "text": "Interactive Experiences"
+          }
+        ]
+      },
+      {
+        "title": "Photography of the National Ethnographic Collection",
+        "image": "ff0023_ac511b0e3c3744638f1bd8ee3538dfe4~mv2.png",
+        "host": "University of the Philippines Manila",
+        "hostLabel": "Host",
+        "outline": [
+          {
+            "text": "Photo documentation of the National Ethnographic Collection"
+          },
+          {
+            "text": "Photo documentation of Intangible Cultural Heritage"
+          }
+        ]
+      },
+      {
+        "title": "Poster Layout for Beginners",
+        "image": "ff0023_cce374e85fc64a2485635adb0c3569ed~mv2.png",
+        "host": "National Museum of the Philippines",
+        "hostLabel": "Host",
+        "outline": [
+          {
+            "text": "Introduction"
+          },
+          {
+            "text": "Process"
+          },
+          {
+            "text": "Key Principles of Design"
+          },
+          {
+            "text": "Layout Tools"
+          },
+          {
+            "text": "Tutorial / Demonstration"
+          }
+        ]
+      }
+    ]
+  },
+  "blogs": {
+    "heading": "Blogs & Articles",
+    "items": [
+      {
+        "src": "ff0023_799ec1f719e543e695e1e2a8ba2bdee0~mv2.jpg",
+        "w": 1379,
+        "h": 1034,
+        "title": "MOTHERTONGUE: Celebrating Diversity!",
+        "description": "Features an international exhibition we launched at Edinburgh Napier University, with themes of identity and belonging, culture and tradition, and language and typography.",
+        "href": "https://www.bmitpglobalnetwork.org/2024/06/07/mothertongue-celebrating-diversity/"
+      },
+      {
+        "src": "ff0023_0de8b3c12adf442b9d96316c53c7b206~mv2.jpeg",
+        "w": 6000,
+        "h": 4000,
+        "title": "Hibla ng Lahing Filipino Travelling Exhibition goes to Japan!",
+        "description": "A behind-the-scenes look at a travelling textile exhibition from the Philippines. I was part of a team to install and launch this exhibition, and conduct an embroidery lecture and workshop.",
+        "href": "https://www.bmitpglobalnetwork.org/2019/04/09/hibla-ng-lahing-filipino-travelling-exhibition-goes-to-japan-yohana-frias-itp-2018-philippines/"
+      },
+      {
+        "src": "ff0023_66bd35507d8d4922a71fff1b16a36ffa~mv2.jpg",
+        "w": 1536,
+        "h": 1536,
+        "title": "From Philippines to Scotland: starting a master’s degree!",
+        "description": "My journey from the Philippines to Scotland, and how I landed a scholarship to be able to study a postgraduate degree.",
+        "href": ""
+      },
+      {
+        "src": "ff0023_1b1802ff721c4421b18ae0613993b12a~mv2.jpeg",
+        "w": 6000,
+        "h": 4000,
+        "title": "The Human Connection",
+        "description": "A report of my UK partner placement in Norfolk Museums Service as part of the British Museum International Training Programme.",
+        "href": "https://www.bmitpglobalnetwork.org/2018/07/30/the-human-connection-norfolk-museums-service-uk-partner-placement-yohana-rosales-frias-itp-2018-philippines/"
+      },
+      {
+        "src": "ff0023_169fb1fba2dc4099b9960483df08d377~mv2.jpg",
+        "w": 1430,
+        "h": 953,
+        "title": "The Power of Museums: Immortalizing Memory",
+        "description": "A blog I wrote as part of International Museums Day\nPhoto: A warning from history, from the Imperial War Museum",
+        "href": "https://www.bmitpglobalnetwork.org/2022/05/20/imd2022-the-power-of-museums-immortalizing-memory-yohana-frias-philippines-itp-2018/"
+      },
+      {
+        "src": "ff0023_b6028193329948a0b2c499920eb875aa~mv2.jpg",
+        "w": 1748,
+        "h": 1311,
+        "title": "National Museum explores Black Nazarene mystique",
+        "description": "A news company features  an exhibition I was involved in the Philippines. It explores religious syncretism, showing how indigenous beliefs mix and persist within Catholic rituals and traditions.",
+        "href": "https://newsinfo.inquirer.net/958057/national-museum-explores-black-nazarene-mystique"
+      }
+    ]
+  },
+  "caseStudy": {
+    "heading": "Case Study",
+    "subtitle": "Final Dissertation for MA Heritage and Exhibition Design at Edinburgh Napier University",
+    "abstract": "Museum lobbies serve as crucial thresholds where visitors transition from outsiders to engaged participants. This study explores how exhibition design in these spaces shapes visitor impressions through architecture, lighting, soundscapes, and displays. Focusing on the National Museum of Scotland’s two lobbies, this research employs a mixed-method approach including visitor route mapping, interviews, sound recordings, and dwelling time measurements. Results reveal contrasting experiences between the main and tower entrances, catering to diverse audiences. The main entrance offers a stimulating but potentially overwhelming environment especially for neurodivergent visitors, with an average dwelling time of 47.69 seconds. The tower entrance provides a streamlined experience averaging 14.55 seconds, but risks being underwhelming due to its minimalist design. Key findings emphasise the importance of balancing functionality and focus, clear wayfinding, and atmosphere creation. Similarly, sound levels, architectural elements, and object placement significantly influence visitor perception and behaviour. Recommendations include improved lighting and acoustics for the main entrance and enhanced atmospheric elements for the tower entrance. The study concludes that thoughtfully designed museum thresholds are crucial in shaping positive first impressions and meaningful experiences, highlighting the need for spaces that effectively orient, inform, and inspire diverse visitor groups.",
+    "image": {
+      "src": "ff0023_3faaf717a705411c9001b9e7bc646f80~mv2.jpg",
+      "alt": "Cover of the dissertation \"Museum Thresholds: Comparison of the two lobbies of the National Museum of Scotland\""
+    },
+    "button": {
+      "label": "Request a Copy",
+      "href": "mailto:yohanarosalesfrias@gmail.com?subject=Request%20for%20a%20Copy%20of%20Museum%20Thresholds%20Dissertation"
+    }
+  },
+  "contact": {
+    "heading": "Planning an exhibition? Get in touch!",
+    "background": "ff0023_ccf3951d5ea940238b0cbffa9b7c16d5~mv2.jpg"
+  },
+  "footer": {
+    "copyright": "© 2026 Yohana Frias. All rights reserved.",
+    "notice": "Unauthorised use or reproduction of materials on this site is prohibited without express written permission."
+  }
+}

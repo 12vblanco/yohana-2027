@@ -1,0 +1,65 @@
+.nav {
+  position: fixed;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+}
+
+.nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 21px;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  text-decoration: none;
+  font-family: var(--f-serif);
+  font-size: var(--fs-nav);
+  color: var(--c-grey-mid);
+  transition: color var(--dur) var(--ease);
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.nav a:hover,
+.nav a[aria-current] {
+  color: var(--c-yellow);
+}
+.nav a[aria-current] .dot {
+  background: currentColor;
+}
+
+/* labels need room: hide them (dots only) on narrower screens, hide the whole menu on phones */
+@media (max-width: 1280px) {
+  .label {
+    position: absolute;
+    right: 32px;
+    padding: 2px 6px;
+    background: rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur) var(--ease);
+  }
+  .nav a:hover .label,
+  .nav a:focus-visible .label {
+    opacity: 1;
+  }
+}
+@media (max-width: 640px) {
+  .nav {
+    display: none;
+  }
+}

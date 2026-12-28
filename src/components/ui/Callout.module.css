@@ -1,0 +1,74 @@
+.callout {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 284px;
+  min-height: 185px;
+  padding: 1.25rem 1.5rem;
+  background: var(--c-yellow);
+  color: var(--c-ink);
+  text-align: center;
+  cursor: default;
+  z-index: 3;
+}
+
+/* speech-bubble tail */
+.callout::after {
+  content: '';
+  position: absolute;
+  bottom: -18px;
+  border-style: solid;
+}
+.left::after {
+  left: 0;
+  border-width: 18px 22px 0 0;
+  border-color: var(--c-yellow) transparent transparent transparent;
+}
+.right::after {
+  right: 0;
+  border-width: 0 22px 18px 0;
+  border-color: transparent var(--c-yellow) transparent transparent;
+}
+
+.title,
+.body {
+  grid-area: 1 / 1;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.title {
+  font-family: var(--f-sans);
+  font-weight: 700;
+  font-size: var(--fs-callout);
+  line-height: 1.4;
+  max-width: 175px;
+}
+
+.body {
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  text-align: left;
+  opacity: 0;
+}
+
+.callout:hover .title,
+.callout:focus-visible .title {
+  opacity: 0;
+}
+.callout:hover .body,
+.callout:focus-visible .body {
+  opacity: 1;
+}
+
+/* touch devices: no hover, so show the full text */
+@media (hover: none) {
+  .title {
+    position: static;
+    margin-bottom: 0.75rem;
+  }
+  .title,
+  .body {
+    grid-area: auto;
+    opacity: 1;
+  }
+}

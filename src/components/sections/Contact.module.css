@@ -1,0 +1,59 @@
+.contact {
+  position: relative;
+  background: #e8e6e6;
+  min-height: 419px;
+  display: flex;
+  align-items: center;
+  scroll-margin-top: 0;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.22;
+}
+
+.inner {
+  z-index: 1;
+  padding: 90px 0 50px;
+  text-align: center;
+}
+
+.heading {
+  font-family: var(--f-serif);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  color: var(--c-ink-strong);
+}
+
+.icons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.icons a {
+  display: block;
+  width: 38px;
+  height: 38px;
+  color: var(--c-black);
+  transition: color var(--dur) var(--ease);
+}
+.icons a:hover {
+  color: var(--c-ink);
+}
+.icons svg {
+  width: 100%;
+  height: 100%;
+}
+
+.legal {
+  margin-top: 100px;
+  font-size: var(--fs-body);
+  line-height: 1.4;
+  color: var(--c-ink);
+}

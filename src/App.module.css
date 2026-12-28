@@ -1,0 +1,36 @@
+.app {
+  position: relative;
+}
+
+.pageBg {
+  position: fixed;
+  inset: -10%;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 25% 35%, rgba(40, 30, 160, 0.35), transparent 55%),
+    radial-gradient(ellipse at 80% 70%, rgba(150, 20, 60, 0.2), transparent 50%),
+    var(--c-navy);
+}
+.pageBg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/brand/ribbons-alpha.webp');
+  background-size: 1440px auto;
+  background-position: center;
+  filter: blur(4px) saturate(1.6);
+  opacity: 0.6;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: var(--c-yellow);
+  color: var(--c-black);
+}
+.skip:focus {
+  top: 1rem;
+}
