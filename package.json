@@ -5,15 +5,18 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "validate": "node scripts/validate-content.mjs",
     "build": "node scripts/validate-content.mjs && tsc -b && vite build",
+    "typecheck": "tsc -b",
     "lint": "oxlint",
+    "validate": "node scripts/validate-content.mjs",
+    "test:content": "node scripts/test-content.mjs",
     "preview": "vite preview",
+    "check": "node scripts/check-site.mjs",
+    "check:all": "npm run lint && npm run test:content && npm run build",
+    "shots": "node scripts/shoot-viewport.mjs",
     "wix:extract": "node scripts/extract-wix.mjs && node scripts/extract-extra.mjs",
     "content:build": "node scripts/build-content.mjs",
-    "assets:fetch": "node scripts/fetch-assets.mjs",
-    "check": "node scripts/check-site.mjs",
-    "shots": "node scripts/shoot-viewport.mjs"
+    "assets:fetch": "node scripts/fetch-assets.mjs"
   },
   "dependencies": {
     "@fontsource/libre-baskerville": "^6.0.1",

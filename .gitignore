@@ -26,3 +26,10 @@ dist-ssr
 # extraction cache (large originals, raw Wix dumps)
 scripts/out/
 .netlify
+
+# raw client deliveries and unused encodes (never committed, never shipped)
+/NEW-ASSETS/
+/prepared/
+
+# per-machine Claude Code permissions
+.claude/settings.local.json

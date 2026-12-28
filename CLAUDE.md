@@ -9,12 +9,18 @@ Read at session start: `context/current-feature.md` (status), `context/project-o
 
 ## Stack and commands
 - `npm run dev`: dev server. `npm run build`: validate content → tsc → vite build (must be green before commits).
-- `npm run lint`: oxlint. `npm run validate`: content check only.
+- `npm run lint`: oxlint. `npm run validate`: content check only. `npm run test:content`: validator self-test.
+- `npm run check:all`: lint + content test + build (run before every commit).
 - `npm run preview` then `npm run check [url]`: Playwright smoke test (broken images, console errors, anchors,
   carousel lightbox, video embed). External links are only warned about.
 - `npm run shots -- <url> <outDir> [w] [h]`: scrolling viewport screenshots (visual checks).
 - `npm run assets:fetch`: Wix media → `public/media/*.webp` + `src/content/media.json`. `node scripts/add-image.mjs <files>`: new local images.
 - Project skills: `add-content`, `optimize-media`, `visual-diff`, `deploy`, `new-section` (`.claude/skills/`).
+
+## Git / deploy
+- Remote `origin` = https://github.com/12vblanco/yohana-2027.git. **Victor pushes. Claude commits only when asked and never pushes.**
+- **Never credit Claude as contributor**: no `Co-Authored-By` trailers or "Generated with" lines in commits/PRs (user decision 2026-12-28).
+- Netlify imports the repo (Victor). `main` = production; branches/PRs = deploy previews. Loop: `CLAUDE-WORKFLOW.md` §8.
 
 ## Gotchas
 - Node `fetch` to bmitpglobalnetwork.org / napier.ac.uk times out from this machine (curl works). Inquirer returns 403 to bots. The link check only warns.

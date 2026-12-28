@@ -4,7 +4,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 
 const ROOT = new URL('../', import.meta.url).pathname;
-const site = JSON.parse(readFileSync(`${ROOT}src/content/site.json`, 'utf8'));
+// Optional argument: path to an alternative site.json (used by scripts/test-content.mjs).
+const site = JSON.parse(readFileSync(process.argv[2] ?? `${ROOT}src/content/site.json`, 'utf8'));
 const media = JSON.parse(readFileSync(`${ROOT}src/content/media.json`, 'utf8'));
 
 // Broken on Wix itself (HTTP 403); components skip them. Remove once Yohana re-supplies the files.

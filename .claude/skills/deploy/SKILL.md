@@ -15,13 +15,15 @@ preview, and `main` is production.
    npm run preview &   # port 4173
    npm run check
    ```
-2. Preview: commit on a feature branch (never directly on `main`) and `git push -u origin <branch>`.
-   Open a PR with `gh pr create` if available. Netlify posts the preview URL on the PR
-   (pattern `https://deploy-preview-<n>--<site>.netlify.app`).
+2. Preview: commit on a feature branch (never directly on `main`), when asked. **Victor pushes**: give him the
+   exact command (`git push -u origin <branch>`) instead of running it. Netlify posts the preview URL on the PR /
+   branch deploy (pattern `https://deploy-preview-<n>--<site>.netlify.app`).
 3. Run `npm run check -- <preview-url>` against the preview.
-4. Production: only when the user explicitly says so. Merge the PR into `main`, then run `npm run check -- <production-url>`.
+4. Production: Victor merges into `main`. Afterwards run `npm run check -- <production-url>` and note the date and commit
+   in `context/current-feature.md`.
 
 ## Rules
-- Ask before pushing, merging, or anything that changes the live site.
+- Never push or merge. Victor does both. Commit only when asked.
+- Commit messages: short and plain, no `Co-Authored-By` or "Generated with Claude" lines.
 - Never commit `scripts/out/`, `.env*`, or `.netlify/`.
 - Netlify CLI alternative (no GitHub): `npx netlify-cli deploy --build` (draft) / `--prod`. It needs `netlify login` by the user.
