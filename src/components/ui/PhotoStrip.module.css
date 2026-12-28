@@ -3,30 +3,56 @@
 }
 
 .viewport {
-  --row: clamp(140px, 15vw, 210px);
-  --gap: 5px;
-  display: grid;
-  gap: var(--gap);
+  /* strip height; every size in the collage is a fraction of it, so ratios hold at any size */
+  --h: clamp(260px, 29vw, 396px);
+  --gap: calc(var(--h) * 0.0126);
   overflow: hidden;
 }
 
-/* one masonry lane: photos at their natural ratio, all the same height */
 .lane {
   display: flex;
   gap: var(--gap);
   width: max-content;
-  height: var(--row);
+  height: var(--h);
   will-change: transform;
+}
+
+/* one collage column: 1, 2 or 3 photos filling exactly the strip height */
+.group {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  height: 100%;
+  overflow: hidden;
+}
+.single {
+}
+.stack {
+}
+.bigTop {
+}
+.bigBottom {
+}
+
+/* two photos side by side, same height, widths split by their ratios */
+.pair {
+  display: flex;
+  gap: var(--gap);
+  min-height: 0;
+}
+.pairItem {
+  flex-basis: 0;
+  width: auto;
+  min-width: 0;
 }
 
 .item {
   position: relative;
-  flex: none;
   display: block;
-  height: 100%;
+  width: 100%;
   padding: 0;
   border: 0;
-  margin-right: 0;
   cursor: zoom-in;
   background: #222;
   overflow: hidden;

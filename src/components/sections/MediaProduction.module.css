@@ -70,6 +70,8 @@
 .photos {
   position: relative;
   z-index: 1;
+  /* keeps the Talks callout (pulled up into this section) clear of the gallery */
+  margin-bottom: 30px;
 }
 
 @media (max-width: 760px) {
