@@ -1,8 +1,5 @@
-import { useState } from 'react';
-import { site, videoSrc } from '../../content';
+import { site } from '../../content';
 import { BgVideo } from '../ui/BgVideo';
-import { VideoModal } from '../ui/VideoModal';
-import { ExpandIcon } from '../ui/icons';
 import styles from './Hero.module.css';
 
 /*
@@ -39,8 +36,6 @@ export function SiteHeader() {
 
 export function Hero() {
   const { intro, headline, video } = site.hero;
-  const [playing, setPlaying] = useState(false);
-  const { src, poster } = videoSrc(video);
   return (
     <section id="introduction" className={styles.hero} aria-label="Introduction" data-nav-tone="dark">
       <BgVideo id={video} />
@@ -48,10 +43,6 @@ export function Hero() {
         <p className={styles.intro}>{intro}</p>
         <h1 className={styles.headline}>{headline}</h1>
       </div>
-      <button className={styles.watch} onClick={() => setPlaying(true)} aria-label="Watch the video">
-        <ExpandIcon className={styles.watchIcon} />
-      </button>
-      <VideoModal src={src} poster={poster} title="Introduction video" open={playing} onClose={() => setPlaying(false)} />
     </section>
   );
 }

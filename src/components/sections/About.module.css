@@ -1,12 +1,13 @@
 .about {
   position: relative;
+  background: var(--c-paper);
   padding: 126px 0 105px;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: 251px 1fr;
-  column-gap: 84px;
+  grid-template-columns: 274px 1fr;
+  column-gap: 61px;
   padding-left: 81px;
 }
 
@@ -21,8 +22,10 @@
 }
 
 .photo {
-  width: 251px;
-  height: 224px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 251 / 224;
+  object-fit: cover;
   filter: grayscale(1);
 }
 
@@ -90,7 +93,7 @@
   .side {
     padding-top: 0;
     justify-self: center;
-    width: 251px;
+    width: 274px;
   }
   .text::before {
     left: -1rem;

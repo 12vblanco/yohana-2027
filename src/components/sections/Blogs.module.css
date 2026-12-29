@@ -3,16 +3,6 @@
   padding: 90px 0 130px;
 }
 
-.inner::before {
-  content: '';
-  position: absolute;
-  left: calc(var(--rule-x) + 2px);
-  top: 0;
-  bottom: -40px;
-  width: var(--rule-w);
-  background: var(--c-yellow);
-}
-
 .heading {
   position: relative;
   z-index: 2;
@@ -37,9 +27,18 @@
 
 .card {
   display: block;
+  height: 100%;
   text-decoration: none;
   text-align: center;
   color: var(--c-white);
+  /* gold outline on hover, drawn outside the card so nothing shifts */
+  outline: 2px solid transparent;
+  outline-offset: 6px;
+  transition: outline-color var(--dur) var(--ease);
+}
+.card:hover,
+.card:focus-visible {
+  outline-color: var(--c-yellow);
 }
 
 .media {
@@ -85,9 +84,6 @@ a.card:hover .title {
 }
 
 @media (max-width: 760px) {
-  .inner::before {
-    left: 0;
-  }
   .heading {
     margin-left: 1.25rem;
   }

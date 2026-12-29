@@ -2,17 +2,6 @@
   padding: 60px 0 40px;
 }
 
-/* yellow rule running down the left of the stage */
-.ruled::before {
-  content: '';
-  position: absolute;
-  left: var(--rule-x);
-  top: -60px;
-  bottom: 0;
-  width: var(--rule-w);
-  background: var(--c-yellow);
-}
-
 .subheading {
   position: relative;
   z-index: 2;
@@ -21,7 +10,7 @@
   font-weight: 700;
   font-size: var(--fs-subtitle);
   line-height: 1;
-  color: var(--c-ink);
+  color: var(--c-white);
   margin-bottom: -0.1em;
 }
 
@@ -31,19 +20,13 @@
 
 .recent {
   position: relative;
-  /* translucent paper over the navy page background (as on Wix) */
-  background: rgba(225, 225, 225, 0.62);
-  padding: 138px 0 110px;
+  padding: 98px 0 110px;
 }
 
 .recentInner {
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-.recentInner::before {
-  top: -138px;
-  bottom: 100px;
 }
 
 .slideshow {
@@ -57,9 +40,6 @@
 }
 
 @media (max-width: 760px) {
-  .ruled::before {
-    left: 0;
-  }
   .slideshow {
     margin-left: 0;
   }
@@ -69,4 +49,9 @@
 }
 
 .section {
+  background: var(--c-slate);
+  /* carousels and slideshow sit on a dark background here */
+  --carousel-ink: var(--c-white);
+  --carousel-arrow: #b5b5b5;
+  --carousel-arrow-hover: var(--c-yellow);
 }

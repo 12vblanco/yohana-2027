@@ -91,17 +91,6 @@
   z-index: 1;
 }
 
-/* thick yellow rule left of the headline */
-.inner::before {
-  content: '';
-  position: absolute;
-  left: var(--rule-x);
-  top: 162px;
-  bottom: 0;
-  width: var(--rule-w);
-  background: var(--c-yellow);
-}
-
 .intro {
   position: absolute;
   left: 91px;
@@ -150,35 +139,6 @@
   }
 }
 
-/* opens the background video in a modal */
-.watch {
-  position: absolute;
-  left: 24px;
-  bottom: 24px;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border: 2px solid var(--c-white);
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.45);
-  color: var(--c-white);
-  cursor: pointer;
-  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
-}
-.watch:hover,
-.watch:focus-visible {
-  background: var(--c-yellow);
-  border-color: var(--c-yellow);
-  color: var(--c-ink);
-}
-.watchIcon {
-  width: 24px;
-  height: 24px;
-}
-
 @media (max-width: 760px) {
   .hero {
     height: 82svh;
@@ -186,10 +146,6 @@
   }
   .brand {
     margin-left: 0;
-  }
-  .inner::before {
-    left: 0;
-    top: 22%;
   }
   .hero::after {
     background: linear-gradient(0deg, rgba(3, 3, 26, 0.7) 0%, rgba(3, 3, 26, 0.35) 60%, rgba(3, 3, 26, 0.5) 100%);

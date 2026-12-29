@@ -53,8 +53,15 @@ Built and QA'd locally (desktop + 390px mobile). Not pushed or deployed yet.
   strip, ripped-paper edges on the case study, talk cards at their image ratio with the Wix yellow hover panel.
 - Added 2026-12-29 at Victor's request: callouts pop out of their tail corner when scrolled into view
   (`src/lib/useInView.ts`); hover swaps title → body in sequence instead of a simultaneous crossfade.
+- 2026-12-29, Victor: hero background = `NEW-ASSETS/Showreel.mp4` (Victor's 13 s trim), burned-in "Let’s make exhibitions." text removed per frame with LaMa inpainting (title card blacked out), slowed to 80% + frame-blended to 30 fps (~16.2 s loop, `showreel-hero`).
 - 2026-12-29, Victor: both "Design Development Portfolio" buttons point to the Drive folder (the one under *recent exhibitions* went to the Napier profile on Wix).
+- 2026-12-29, Yohana's feedback round (22 items): hero "watch video" modal removed; no left yellow rules anywhere (About's column divider kept);
+  Exhibition Design → Media Production = plain `--c-slate` background, no strip videos, Media Production heading hidden (still the nav anchor);
+  aurora photo moved behind Talks + Blogs; About = plain `--c-paper` (ribbon pattern dropped); callouts turn `--c-ink` on hover;
+  dot-nav labels always visible; videography spinner + yellow arrow hover; talk hover panel = card size (scrolls if long);
+  blog cards get a yellow outline on hover; Instagram/LinkedIn icons shown unlinked while `meta.instagram`/`meta.linkedin` are empty.
 ### Open questions / offered, not done
+- Nav labels still say "Exhibition Design" / "Media Production" (headings renamed/removed). Ask Yohana if they should change.
 - "From Philippines to Scotland" blog card has no link on Wix.
 - Two missing images need re-supplying from Yohana.
 - Domain, analytics and the Netlify site name are undecided.

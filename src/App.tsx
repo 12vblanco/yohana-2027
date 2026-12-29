@@ -12,12 +12,14 @@ import { DotNav } from './components/ui/DotNav';
 import { useRevealOnScroll } from './lib/useRevealOnScroll';
 import styles from './App.module.css';
 
-const RIBBONS = 'ff0023_1e33b6f274384605b2db485e4272f08e~mv2.png';
+const AURORA = 'ff0023_e09b107bff704d70b42e38f03543e744~mv2.jpg';
 
 export default function App() {
   useRevealOnScroll();
-  const ribbons = resolveMedia(RIBBONS);
-  const vars = { '--ribbons': ribbons ? `url(${ribbons.url(1920)})` : 'none' } as CSSProperties;
+  const aurora = resolveMedia(AURORA);
+  const vars = {
+    '--aurora': aurora ? `url(${aurora.url(1920)})` : 'none',
+  } as CSSProperties;
 
   return (
     <div className={styles.app} style={vars}>
@@ -29,13 +31,14 @@ export default function App() {
       <SiteHeader />
       <main id="main" className={styles.main}>
         <Hero />
-        <div className="paper">
-          <About />
-        </div>
+        <About />
         <ExhibitionDesign />
         <MediaProduction />
-        <Talks />
-        <Blogs />
+        {/* talks + blogs share one aurora photo background */}
+        <div className={styles.aurora}>
+          <Talks />
+          <Blogs />
+        </div>
         <CaseStudy />
       </main>
       <Contact />

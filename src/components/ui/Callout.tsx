@@ -12,7 +12,7 @@ interface Props {
 }
 
 /**
- * Yellow speech-bubble card. Pops out of its tail corner when scrolled into view.
+ * Yellow speech-bubble card. Tilts upright on its tail corner when scrolled into view.
  * Shows its title; hover/focus swaps it for the body text (as on the Wix site).
  */
 export function Callout({ data, tail = 'left', className = '', style }: Props) {

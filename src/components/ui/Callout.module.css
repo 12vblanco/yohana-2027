@@ -6,12 +6,20 @@
   max-width: 100%;
   height: 178px;
   padding: 0.25rem 1.5rem;
-  background: var(--c-yellow);
   color: var(--c-ink);
   text-align: center;
   cursor: default;
   z-index: 3;
   --swap-dur: 220ms;
+  --bubble: var(--c-yellow);
+  background: var(--bubble);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+/* hover: bubble turns the slate of the dark buttons */
+.callout:hover,
+.callout:focus-visible {
+  --bubble: var(--c-ink);
+  color: var(--c-white);
 }
 
 /* speech-bubble tail */
@@ -34,12 +42,14 @@
 .left::after {
   left: 0;
   border-width: 18px 22px 0 0;
-  border-color: var(--c-yellow) transparent transparent transparent;
+  border-color: var(--bubble) transparent transparent transparent;
+  transition: border-color var(--dur) var(--ease);
 }
 .right::after {
   right: 0;
   border-width: 0 22px 18px 0;
-  border-color: transparent var(--c-yellow) transparent transparent;
+  border-color: transparent var(--bubble) transparent transparent;
+  transition: border-color var(--dur) var(--ease);
 }
 
 .title,
@@ -81,39 +91,35 @@
   transition-delay: var(--swap-dur);
 }
 
-/* entrance: the bubble pops out of its tail corner, then the title rises in.
+/* entrance: the bubble tilts upright, pivoting on its tail corner, then the title rises in.
    fill-mode backwards only, so the hover opacity swap is untouched afterwards */
 .pending {
   visibility: hidden;
 }
 .shown {
   transform-origin: var(--origin);
-  animation: callout-pop 1s linear backwards;
+  animation: callout-tilt 900ms linear backwards;
 }
 .shown .title {
   animation: callout-rise 450ms var(--ease) 450ms backwards;
 }
 
-/* pops up past full size, then settles with a couple of smaller bounces */
-@keyframes callout-pop {
+/* swings up from a tilt, overshoots slightly the other way, then settles */
+@keyframes callout-tilt {
   from {
     opacity: 0;
-    transform: translateY(24px) scale(0.3) rotate(var(--tilt));
+    transform: translateY(12px) rotate(calc(var(--tilt) * 2));
     animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
   }
-  15% {
+  25% {
     opacity: 1;
   }
-  45% {
-    transform: translateY(-6px) scale(1.1) rotate(calc(var(--tilt) * -0.5));
+  55% {
+    transform: rotate(calc(var(--tilt) * -0.35));
     animation-timing-function: ease-in-out;
   }
-  65% {
-    transform: translateY(2px) scale(0.95) rotate(calc(var(--tilt) * 0.25));
-    animation-timing-function: ease-in-out;
-  }
-  82% {
-    transform: scale(1.03);
+  80% {
+    transform: rotate(calc(var(--tilt) * 0.12));
     animation-timing-function: ease-in-out;
   }
   to {

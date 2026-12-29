@@ -15,8 +15,12 @@ const thumb = (id: string, w: 1280 | 320) => `/media/youtube/${id}-${w}.webp`;
 export function VideoPlaylist({ items }: { items: Video[] }) {
   const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(false);
+  // ids whose poster / embed has finished loading; the spinner shows until the current one is in
+  const [posterReady, setPosterReady] = useState<string | null>(null);
+  const [embedReady, setEmbedReady] = useState<string | null>(null);
   const player = useRef<HTMLDivElement>(null);
   const v = items[current];
+  const loading = playing ? embedReady !== v.youtubeId : posterReady !== v.youtubeId;
 
   const select = (i: number) => {
     setCurrent(i);
@@ -29,6 +33,8 @@ export function VideoPlaylist({ items }: { items: Video[] }) {
       <div className={styles.player} ref={player}>
         {playing ? (
           <iframe
+            key={v.youtubeId}
+            onLoad={() => setEmbedReady(v.youtubeId)}
             src={`https://www.youtube-nocookie.com/embed/${v.youtubeId}?autoplay=1&rel=0`}
             title={v.title}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -36,13 +42,22 @@ export function VideoPlaylist({ items }: { items: Video[] }) {
           />
         ) : (
           <button className={styles.poster} onClick={() => setPlaying(true)} aria-label={`Play video: ${v.title}`}>
-            <img className={styles.posterImage} src={thumb(v.youtubeId, 1280)} alt="" loading="lazy" />
+            <img
+              key={v.youtubeId}
+              className={styles.posterImage}
+              src={thumb(v.youtubeId, 1280)}
+              alt=""
+              loading="lazy"
+              onLoad={() => setPosterReady(v.youtubeId)}
+              onError={() => setPosterReady(v.youtubeId)}
+            />
             <span className={styles.title}>{v.title}</span>
             <span className={styles.play}>
               <PlayIcon />
             </span>
           </button>
         )}
+        {loading && <span className={styles.spinner} role="status" aria-label="Loading video" />}
       </div>
 
       <Carousel3D

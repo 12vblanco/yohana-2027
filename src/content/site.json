@@ -4,7 +4,8 @@
     "description": "Yohana Frias is a collaborative exhibition designer passionate about arts, culture, and museums. MA Heritage and Exhibition Design (Edinburgh Napier), British Museum ITP fellow.",
     "name": "Yohana Frias",
     "email": "yohanarosalesfrias@gmail.com",
-    "instagram": "http://instagram.com/yohanafrias23"
+    "instagram": "",
+    "linkedin": ""
   },
   "nav": [
     {
@@ -39,7 +40,7 @@
   "hero": {
     "intro": "Hiya, Yohana here! I am a collaborative exhibition designer passionate about arts, culture, and museums!",
     "headline": "Let’s make exhibitions.",
-    "video": "ff0023_90944107d27a406b95d1bbcca78a2863"
+    "video": "showreel-hero"
   },
   "about": {
     "heading": "ABOUT ME",
@@ -77,10 +78,9 @@
     }
   },
   "exhibitionDesign": {
-    "heading": "Exhibition Design",
-    "video": "ff0023_14c4574d337346c0bb26889fee3778f7",
+    "heading": "Exhibition Design and Development",
     "floorPlans": {
-      "heading": "floor plans",
+      "heading": "thematic floor planning",
       "items": [
         {
           "src": "ff0023_5306172cfca94879b8f1f47fa105242b~mv2.jpg",
@@ -138,7 +138,7 @@
       "body": "My institution, based in Manila, has more than 20 regional museums across the country. I have designed several exhibitions for them without visiting the spaces, and the installations still fitted well. On another project, I inspected and measured the site myself, then oversaw installation remotely. I work effectively both on-site and remotely, and adapt to each project’s requirements."
     },
     "concepts": {
-      "heading": "concepts",
+      "heading": "conceptual design & rendering",
       "items": [
         {
           "src": "ff0023_bf9956152cd1413687fa272148e5fb6c~mv2.jpg",
@@ -220,7 +220,7 @@
       ]
     },
     "recent": {
-      "heading": "recent exhibitions",
+      "heading": "recent exhibitions installed",
       "items": [
         {
           "src": "ff0023_ccccf4083c244ba28c01b41a40cd4793~mv2.jpg",
@@ -322,13 +322,12 @@
   },
   "mediaProduction": {
     "heading": "Media Production",
-    "video": "ff0023_c5a524d5a3864355ada90b9368555c15",
     "callout": {
       "title": "Bilingual Layouts",
       "body": "I developed my expertise in bilingual layout design by creating information panels for provincial museums. I pair local languages with English and design each panel so the second language adds to the layout instead of simply repeating it. The result is a cohesive, informative display that respects linguistic diversity and still looks good."
     },
     "designLayout": {
-      "heading": "design and layout",
+      "heading": "graphic design and layout",
       "galleries": [
         [
           {
@@ -407,7 +406,7 @@
       ]
     },
     "videos": {
-      "heading": "video production",
+      "heading": "videography",
       "items": [
         {
           "youtubeId": "SI-1fsmZJA4",
@@ -430,8 +429,8 @@
           "title": "Cinematography Practice - Quezon Province"
         },
         {
-          "youtubeId": "4ZrEw_N1H4k",
-          "title": "Virtual Tour of the \"Binodbodan and Pinilian: Shared Textile Traditions among the Cordillera People\""
+          "youtubeId": "1KrWcwwzt-w",
+          "title": "Exhibition Teaser - NMP Kiangan"
         }
       ]
     },

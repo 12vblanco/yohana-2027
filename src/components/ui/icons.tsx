@@ -39,10 +39,11 @@ export const Chevron = ({ dir, className = '' }: IconProps & { dir: 'left' | 'ri
   </svg>
 );
 
-export const ExpandIcon = ({ className = '' }: IconProps) => (
-  <svg className={`${styles.icon} ${styles.expand} ${className}`} viewBox="0 0 24 24" {...base} strokeWidth={1.8} aria-hidden="true">
-    <path className={styles.shape} d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
-    <path className={styles.shape} d="m10 8.5 6 3.5-6 3.5z" fill="currentColor" stroke="none" />
+export const LinkedInIcon = ({ className = '' }: IconProps) => (
+  <svg className={`${styles.icon} ${styles.linkedin} ${className}`} viewBox="0 0 24 24" {...base} strokeWidth={2} aria-hidden="true">
+    <rect className={styles.shape} x="3" y="3" width="18" height="18" rx="5" />
+    <path className={styles.shape} d="M8 10.5V16.5M12 16.5v-3.5a2.25 2.25 0 0 1 4.5 0v3.5M12 10.5v6" />
+    <circle className={styles.shape} cx="8" cy="7.6" r="0.6" fill="currentColor" stroke="none" />
   </svg>
 );
 

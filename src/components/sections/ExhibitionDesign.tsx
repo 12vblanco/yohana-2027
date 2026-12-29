@@ -7,13 +7,13 @@ import { StripHeader } from '../ui/StripHeader';
 import styles from './ExhibitionDesign.module.css';
 
 export function ExhibitionDesign() {
-  const { heading, video, floorPlans, callout, concepts, recent, portfolio } = site.exhibitionDesign;
+  const { heading, floorPlans, callout, concepts, recent, portfolio } = site.exhibitionDesign;
   return (
-    <section id="exhibition-design-section" className={styles.section} data-nav-tone="light" aria-labelledby="exhibition-design">
-      <StripHeader tone="light" id="exhibition-design" title={heading} video={video} />
+    <section id="exhibition-design-section" className={styles.section} data-nav-tone="dark" aria-labelledby="exhibition-design">
+      <StripHeader tone="dark" id="exhibition-design" title={heading} />
 
-      <div className={`paper ${styles.paper}`}>
-        <div className={`stage ${styles.ruled}`}>
+      <div className={styles.paper}>
+        <div className="stage">
           <h3 className={styles.subheading} data-reveal>{floorPlans.heading}</h3>
           <Carousel3D items={floorPlans.items} label={floorPlans.heading} />
 
@@ -25,10 +25,10 @@ export function ExhibitionDesign() {
       </div>
 
       <div className={styles.recent}>
-        <div className={`stage ${styles.ruled} ${styles.recentInner}`}>
+        <div className={`stage ${styles.recentInner}`}>
           <h3 className={styles.subheading} data-reveal>{recent.heading}</h3>
           <Slideshow items={recent.items} label={recent.heading} className={styles.slideshow} />
-          <Button href={portfolio.href} className={styles.portfolio}>
+          <Button href={portfolio.href} variant="yellow" className={styles.portfolio}>
             {portfolio.label}
           </Button>
         </div>

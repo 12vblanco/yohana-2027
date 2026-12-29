@@ -60,10 +60,13 @@
   filter: var(--carousel-arrow-filter, none);
   cursor: pointer;
   z-index: 20;
-  transition: color var(--dur) var(--ease);
+  border-radius: 50%;
+  transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
 }
-.arrow:hover {
+.arrow:hover,
+.arrow:focus-visible {
   color: var(--carousel-arrow-hover, var(--c-ink));
+  background: var(--carousel-arrow-hover-bg, transparent);
 }
 .prev {
   left: 0;

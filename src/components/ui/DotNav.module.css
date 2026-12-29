@@ -69,22 +69,17 @@
   color: var(--c-yellow);
 }
 
-/* labels need room: hide them (dots only) on narrower screens, hide the whole menu on phones */
+/* labels always show; narrower screens put them on a dark tab so they read over the content; phones hide the menu */
 @media (max-width: 1280px) {
   .label {
-    position: absolute;
-    right: 32px;
     padding: 2px 6px;
     background: rgba(0, 0, 0, 0.6);
     color: var(--c-white);
     text-shadow: none;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--dur) var(--ease);
   }
   .link:hover .label,
-  .link:focus-visible .label {
-    opacity: 1;
+  .link[aria-current] .label {
+    color: var(--c-yellow);
   }
 }
 @media (max-width: 640px) {

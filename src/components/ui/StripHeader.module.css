@@ -1,24 +1,15 @@
 .strip {
   position: relative;
   height: clamp(240px, 28vw, 401px);
-  background: #111;
   overflow: hidden;
+}
+.withVideo {
+  background: #111;
 }
 
 .inner {
   height: 100%;
   z-index: 1;
-}
-
-/* yellow vertical rule continues through the strip */
-.inner::before {
-  content: '';
-  position: absolute;
-  left: var(--rule-x);
-  top: 36%;
-  bottom: 0;
-  width: var(--rule-w);
-  background: var(--c-yellow);
 }
 
 .title {
@@ -31,13 +22,13 @@
   line-height: 1;
   letter-spacing: -0.01em;
   color: var(--c-yellow);
+  /* long titles wrap onto two even lines instead of leaving one word behind */
+  text-wrap: balance;
+  max-width: calc(100% - var(--rule-x) - 39px);
   scroll-margin-top: 2rem;
 }
 
 @media (max-width: 640px) {
-  .inner::before {
-    left: 0;
-  }
   .title {
     left: 1.25rem;
   }

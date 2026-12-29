@@ -21,7 +21,7 @@ const walk = (node, path) => {
   if (typeof node !== 'string') return;
   const isMedia = /^(ff0023_[a-f0-9]{32}~mv2\.\w+|local\/.+\.\w+)$/.test(node);
   if (isMedia && !media[node] && !KNOWN_MISSING.has(node)) errors.push(`${path}: media "${node}" not in media.json (run assets:fetch or add-image)`);
-  if (/\.(href|instagram)$/.test(path) && node && !/^(https?:|mailto:|\/)/.test(node)) errors.push(`${path}: link "${node}" is not absolute`);
+  if (/\.(href|instagram|linkedin)$/.test(path) && node && !/^(https?:|mailto:|\/)/.test(node)) errors.push(`${path}: link "${node}" is not absolute`);
   if (/\.href$/.test(path) && node.startsWith('/') && !existsSync(`${ROOT}public${node}`)) errors.push(`${path}: file public${node} missing`);
   if (/\.youtubeId$/.test(path) && !/^[\w-]{11}$/.test(node)) errors.push(`${path}: bad YouTube id "${node}"`);
 };
@@ -32,7 +32,7 @@ for (const [key, m] of Object.entries(media)) {
     if (!existsSync(`${ROOT}public/media/${m.id}-${w}.webp`)) errors.push(`media.json ${key}: missing public/media/${m.id}-${w}.webp`);
   }
 }
-for (const v of [site.hero.video, site.exhibitionDesign.video, site.mediaProduction.video]) {
+for (const v of [site.hero.video]) {
   for (const f of [`${v}.mp4`, `${v}-poster.webp`]) if (!existsSync(`${ROOT}public/media/video/${f}`)) errors.push(`missing public/media/video/${f}`);
 }
 

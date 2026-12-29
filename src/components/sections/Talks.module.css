@@ -3,16 +3,6 @@
   padding: 0 0 70px;
 }
 
-.inner::before {
-  content: '';
-  position: absolute;
-  left: var(--rule-x);
-  top: 0;
-  bottom: -70px;
-  width: var(--rule-w);
-  background: var(--c-yellow);
-}
-
 .callout {
   margin: -85px 0 60px calc(var(--rule-x) + 32px);
 }
@@ -46,28 +36,24 @@
   background: #f6ebe4;
   cursor: default;
 }
-.card:hover,
-.card:focus-within {
-  z-index: 5;
-}
 .image {
   width: 100%;
   height: 100%;
 }
 
-/* hover reveals host + outline: yellow panel over the card, growing with its content (as on Wix) */
+/* hover reveals host + outline: yellow panel exactly over the card; a long outline scrolls inside it */
 .details {
   position: absolute;
-  top: -8px;
-  left: 0;
-  right: 0;
-  min-height: calc(100% - 23px);
-  padding: 12px 10px 14px;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 12px 14px;
   background: var(--c-yellow);
   color: var(--c-ink);
   font-family: var(--f-serif);
-  font-size: 15px;
-  line-height: 21px;
+  font-size: 13px;
+  line-height: 18px;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.4s ease-in-out, visibility 0.4s;
@@ -112,9 +98,6 @@
 }
 
 @media (max-width: 760px) {
-  .inner::before {
-    left: 0;
-  }
   .callout {
     margin: -60px auto 50px;
   }

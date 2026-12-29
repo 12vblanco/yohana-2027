@@ -48,6 +48,10 @@
 .iconLink:hover {
   color: var(--c-ink);
 }
+/* profile not live yet: icon only, no pointer */
+.iconSoon {
+  cursor: default;
+}
 .break {
 }
 .iconSvg {

@@ -1,10 +1,15 @@
 import { resolveMedia, site } from '../../content';
-import { InstagramIcon, MailIcon } from '../ui/icons';
+import { InstagramIcon, LinkedInIcon, MailIcon } from '../ui/icons';
 import styles from './Contact.module.css';
 
 export function Contact() {
   const { heading, background } = site.contact;
-  const { email, instagram } = site.meta;
+  const { email, instagram, linkedin } = site.meta;
+  // a profile without a URL yet still shows its icon, just not as a link
+  const socials = [
+    { label: 'Instagram', href: instagram, Icon: InstagramIcon },
+    { label: 'LinkedIn', href: linkedin, Icon: LinkedInIcon },
+  ];
   const bg = resolveMedia(background);
   return (
     <footer id="contact" className={styles.contact} data-nav-tone="light" aria-labelledby="contact-heading">
@@ -19,11 +24,19 @@ export function Contact() {
               <MailIcon className={styles.iconSvg} />
             </a>
           </li>
-          <li className={styles.iconItem}>
-            <a className={styles.iconLink} href={instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <InstagramIcon className={styles.iconSvg} />
-            </a>
-          </li>
+          {socials.map(({ label, href, Icon }) => (
+            <li key={label} className={styles.iconItem}>
+              {href ? (
+                <a className={styles.iconLink} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
+                  <Icon className={styles.iconSvg} />
+                </a>
+              ) : (
+                <span className={`${styles.iconLink} ${styles.iconSoon}`} role="img" aria-label={`${label} (coming soon)`} title={`${label}: coming soon`}>
+                  <Icon className={styles.iconSvg} />
+                </span>
+              )}
+            </li>
+          ))}
         </ul>
         <p className={styles.legal}>
           {site.footer.copyright}

@@ -1,36 +1,21 @@
 .media {
   position: relative;
-  background: #000;
+  background: var(--c-slate);
   padding-bottom: 80px;
   overflow: hidden;
 }
 
-/* aurora photo, darkened into the deep purple of the original */
-.bg {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center top;
-  opacity: 0.38;
-  filter: saturate(1.3) hue-rotate(-8deg);
-}
-
 .inner {
   z-index: 1;
-  padding-top: 0;
+  padding-top: 40px;
 }
-.inner::before {
-  content: '';
-  position: absolute;
-  left: var(--rule-x);
+.anchor {
   top: 0;
-  bottom: 0;
-  width: var(--rule-w);
-  background: var(--c-yellow);
+  scroll-margin-top: 2rem;
 }
 
 .callout {
-  margin: -45px 29px 0 auto;
+  margin: 0 29px 0 auto;
 }
 
 .subheading {
@@ -75,9 +60,6 @@
 }
 
 @media (max-width: 760px) {
-  .inner::before {
-    left: 0;
-  }
   .callout {
     margin: 2rem auto 2rem;
   }

@@ -1,22 +1,19 @@
-import { resolveMedia, site } from '../../content';
+import { site } from '../../content';
 import { Callout } from '../ui/Callout';
 import { PhotoStrip } from '../ui/PhotoStrip';
 import { Slideshow } from '../ui/Slideshow';
-import { StripHeader } from '../ui/StripHeader';
 import { VideoPlaylist } from '../ui/VideoPlaylist';
 import styles from './MediaProduction.module.css';
 
-const AURORA = 'ff0023_e09b107bff704d70b42e38f03543e744~mv2.jpg';
-
 export function MediaProduction() {
-  const { heading, video, callout, designLayout, videos, photography } = site.mediaProduction;
-  const bg = resolveMedia(AURORA);
+  const { heading, callout, designLayout, videos, photography } = site.mediaProduction;
   return (
     <section id="media-production-section" className={styles.media} data-nav-tone="dark" aria-labelledby="media-production">
-      <div className={styles.bg} style={bg ? { backgroundImage: `url(${bg.url(1280)})` } : undefined} aria-hidden="true" />
-      <StripHeader tone="light" id="media-production" title={heading} video={video} />
-
       <div className={`stage ${styles.inner}`}>
+        {/* no visible heading: kept for screen readers and as the dot-nav anchor */}
+        <h2 id="media-production" className={`visually-hidden ${styles.anchor}`}>
+          {heading}
+        </h2>
         <Callout data={callout} className={styles.callout} />
 
         <h3 className={styles.subheading} data-reveal>{designLayout.heading}</h3>
