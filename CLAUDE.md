@@ -8,7 +8,9 @@ Read at session start: `context/current-feature.md` (status), `context/project-o
 `context/coding-standards.md` (conventions).
 
 ## Stack and commands
-- `npm run dev`: dev server. `npm run build`: validate content → tsc → vite build (must be green before commits).
+- `npm run dev`: dev server. `npm run build`: validate content → tsc → `scripts/prerender.mjs` (client + SSR build, page
+  prerendered into dist/index.html, canonical/OG/JSON-LD/robots/sitemap from `SITE_URL` or Netlify's `URL`). Must be green before commits.
+- `npm run a11y [url]`: axe-core WCAG 2.2 AA audit at desktop + phone widths (run against `npm run preview`).
 - `npm run lint`: oxlint. `npm run validate`: content check only. `npm run test:content`: validator self-test.
 - `npm run check:all`: lint + content test + build (run before every commit).
 - `npm run preview` then `npm run check [url]`: Playwright smoke test (broken images, console errors, anchors,
@@ -59,15 +61,41 @@ Built and QA'd locally (desktop + 390px mobile). Not pushed or deployed yet.
   Exhibition Design → Media Production = plain `--c-slate` background, no strip videos, Media Production heading hidden (still the nav anchor);
   aurora photo moved behind Talks + Blogs; About = plain `--c-paper` (ribbon pattern dropped); callouts turn `--c-ink` on hover;
   dot-nav labels always visible; videography spinner + yellow arrow hover; talk hover panel = card size (scrolls if long);
-  blog cards get a yellow outline on hover; Instagram/LinkedIn icons shown unlinked while `meta.instagram`/`meta.linkedin` are empty.
+  blog cards get a yellow outline on hover; Instagram icon shown unlinked while `meta.instagram` is empty.
+- 2026-12-29, Victor: phones (≤640px) get a burger button + full-screen section menu instead of the dot nav. Slideshow captions sit
+  below the image on ≤760px. Talk cards show the image only on phones/touch
+  (no host + outline panel); cards and callouts centred on phones; phone hero = headline then intro, centred over the video.
+  Vertical rhythm (tokens.css): `--section-top/bottom` 6rem/2rem and `--sub-top/bottom` 4rem/2rem; phones 3rem/1rem and 2rem/1rem.
+  Every section below the hero uses them (ripped edges and the About callout overlap keep their own offsets on top).
+  Recent-exhibitions captions capped at 5 lines on phones (`--caption-lines`); full text in the lightbox.
+- 2026-12-29, Victor: original backgrounds, soft light glows + film grain drawn in CSS (`.glow-bg` in global.css, colours set
+  per section via `--glow-N` / `--glow-N-at` / `--grain`): About (gold/white on grey), Exhibition + Media (gold/indigo on
+  `--c-slate`), Talks + Blogs (violet/blue/gold on `#0b0a26`). The aurora photo is no longer used.
+- 2026-12-29: Hibla ng Lahing blog image re-supplied (`NEW-ASSETS/edited DSC_0203.jpg` → `local/hibla-ng-lahing-japan.jpg`). Body uses `overflow-x: clip` (with `hidden`, the 3D carousels widened the phone layout viewport to ~594px).
+- 2026-12-29, Victor: About "I’ve spent {years} years" (from 1 Oct 2015) and footer "© {year}" are live tokens in site.json,
+  driven by `src/lib/today.ts` (build date for the prerender, then the visitor's date; ticks at midnight).
+- 2026-12-29, Victor: text selection/copy and native image dragging disabled site-wide (`user-select`/`-webkit-user-drag` in global.css, copy/cut/dragstart blocked in main.tsx).
+- 2026-12-29, Victor (a11y + SEO pass): "Pause motion / Restart motion" text button, bottom-left of the hero only
+  (`ui/MotionToggle.tsx`, state in `src/lib/motion.ts`: paused by default under prefers-reduced-motion, remembered in
+  localStorage) stops videos, carousels, slideshows, photo strip. Two-tone focus ring; talk details + callouts readable by
+  screen readers; captions only live-announce when not autoplaying; new-tab hints; `lang=en-GB`. Netlify SPA catch-all
+  redirect removed (unknown paths now 404).
+- 2026-12-29, Victor: CV button removed (and `public/docs/` PDF). Email is stored reversed + base64 (`meta.emailObfuscated`);
+  mailto links get the real address only on hover/focus/tap (`src/lib/email.ts`); no plain address in HTML, JS or JSON-LD.
+- 2026-12-29, Victor: Media Production has no top/bottom padding; the photo strip runs to the section edge as the break into Talks.
+- 2026-12-29, Victor: callout tails sit opposite the bubble's side (right-hand bubble → tail left, left-hand → tail right).
+  Tried overlapping every callout across its section edge like About's: rejected visually, reverted.
+- 2026-12-29, Victor: open phone menu shows the animated signature + name bottom-left (replays on each open; `ui/Signature.tsx`
+  shared with the header). About on ≤860px: photo and buttons share one width (the longest button's).
+- 2026-12-29, Victor: LinkedIn icon removed; Instagram = https://www.instagram.com/yohanaworks/.
 ### Open questions / offered, not done
 - Nav labels still say "Exhibition Design" / "Media Production" (headings renamed/removed). Ask Yohana if they should change.
 - "From Philippines to Scotland" blog card has no link on Wix.
-- Two missing images need re-supplying from Yohana.
+- One missing image still needs re-supplying from Yohana (`KNOWN_MISSING` in validate-content.mjs).
 - Domain, analytics and the Netlify site name are undecided.
 
 ## What the user rejected (don't repeat)
-- (none yet)
+- Callouts overlapping section edges (other than the About one over the hero), 2026-12-29.
 
 ## Client merges
 - (none yet)

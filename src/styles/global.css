@@ -22,13 +22,20 @@ body {
   color: var(--c-ink);
   background: var(--c-navy);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden still lets phones widen the layout viewport to fit spilling carousels */
+  overflow-x: clip;
+  /* no text selection / copy */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 img,
 video {
   display: block;
   max-width: 100%;
+  /* no native image drag */
+  -webkit-user-drag: none;
 }
 
 a {
@@ -48,9 +55,14 @@ p {
   margin: 0;
 }
 
+/* two-tone focus ring (yellow over a dark halo): visible on yellow, grey, navy and photos alike */
 :focus-visible {
-  outline: 2px solid var(--c-yellow);
-  outline-offset: 3px;
+  outline: 3px solid var(--c-yellow);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--c-black);
+}
+#main:focus {
+  outline: none;
 }
 
 .visually-hidden {
@@ -62,6 +74,34 @@ p {
   white-space: nowrap;
 }
 
+/* soft light glows + fine film grain, drawn in CSS (no images). Sections set the colours and positions:
+   --glow-1 / --glow-2 / --glow-3 (+ --glow-N-at position, --glow-N-size) over their own background colour; --grain sets the grain.
+   Two stacked sections blend seamlessly when each puts the same px-sized glow on their shared edge (y 100% / 0%). */
+.glow-bg {
+  position: relative;
+  isolation: isolate;
+}
+.glow-bg::before,
+.glow-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.glow-bg::before {
+  background:
+    radial-gradient(var(--glow-1-size, 60% 45%) at var(--glow-1-at, 10% 5%), var(--glow-1, transparent), transparent 70%),
+    radial-gradient(var(--glow-2-size, 55% 40%) at var(--glow-2-at, 90% 95%), var(--glow-2, transparent), transparent 70%),
+    radial-gradient(var(--glow-3-size, 50% 35%) at var(--glow-3-at, 50% 50%), var(--glow-3, transparent), transparent 70%);
+}
+.glow-bg::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px;
+  mix-blend-mode: overlay;
+  opacity: var(--grain, 0.12);
+}
+
 /* centred 980px stage, same as the Wix layout */
 .stage {
   position: relative;
@@ -70,7 +110,8 @@ p {
 }
 
 /* section headings fade up when scrolled into view (see src/lib/useRevealOnScroll.ts) */
-[data-reveal]:not([data-revealed]) {
+/* only with JS running (class set in index.html), so the prerendered page never hides headings */
+.js [data-reveal]:not([data-revealed]) {
   opacity: 0;
 }
 [data-revealed] {

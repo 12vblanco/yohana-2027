@@ -32,6 +32,13 @@
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --rule-w: 3px; /* width of every yellow vertical rule */
   --rule-x: 39px; /* yellow vertical rule offset inside the stage */
+  /* vertical rhythm: space above / below each section, and each sub-section inside one (phones: see below) */
+  --section-top: 6rem;
+  --section-bottom: 2rem;
+  --sub-top: 4rem;
+  --sub-bottom: 2rem;
+  /* how far the About callout hangs over the hero */
+  --callout-overlap: 69px;
 
   /* motion */
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -40,4 +47,14 @@
   /* halftone grid overlay used on hero + strip headers (recreated in CSS) */
   --grid-overlay: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.35) 0 1px, transparent 1px 3px),
     repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0 1px, transparent 1px 3px);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --section-top: 3rem;
+    --section-bottom: 1rem;
+    --sub-top: 2rem;
+    --sub-bottom: 1rem;
+    --callout-overlap: 40px;
+  }
 }

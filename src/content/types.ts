@@ -54,8 +54,8 @@ export interface Video {
 }
 
 export interface SiteContent {
-  /** instagram / linkedin: empty string = icon shown without a link (profiles not live yet) */
-  meta: { title: string; description: string; name: string; email: string; instagram: string; linkedin: string };
+  /** instagram: empty string = icon shown without a link (profile not live yet) */
+  meta: { title: string; description: string; name: string; /** reversed + base64, see src/lib/email.ts */ emailObfuscated: string; instagram: string };
   nav: { id: string; label: string }[];
   hero: { intro: string; headline: string; video: string };
   about: {
@@ -63,7 +63,7 @@ export interface SiteContent {
     callout: Callout;
     photo: { src: MediaUri; alt: string };
     paragraphs: string[];
-    links: { itp: Link; cv: Link; napier: Link; portfolio: Link };
+    links: { itp: Link; napier: Link; portfolio: Link };
   };
   exhibitionDesign: {
     heading: string;
@@ -87,7 +87,7 @@ export interface SiteContent {
     subtitle: string;
     abstract: string;
     image: { src: MediaUri; alt: string };
-    button: Link;
+    button: { label: string; subject: string };
   };
   contact: { heading: string; background: MediaUri };
   footer: { copyright: string; notice: string };

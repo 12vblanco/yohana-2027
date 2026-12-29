@@ -1,6 +1,7 @@
 import { site } from '../../content';
 import { Button } from '../ui/Button';
 import { Img } from '../ui/Img';
+import { mailtoProps } from '../../lib/email';
 import { MailIcon } from '../ui/icons';
 import { TornEdge } from '../ui/TornEdge';
 import styles from './CaseStudy.module.css';
@@ -18,7 +19,7 @@ export function CaseStudy() {
         <div className={styles.text}>
           <h3 className={styles.subtitle}>{subtitle}</h3>
           <p className={styles.abstract}>{abstract}</p>
-          <Button href={button.href} variant="yellow" icon={<MailIcon />} className={styles.button}>
+          <Button {...mailtoProps(button.subject, '#contact')} variant="yellow" icon={<MailIcon />} className={styles.button}>
             {button.label}
           </Button>
         </div>

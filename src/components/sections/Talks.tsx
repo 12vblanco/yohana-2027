@@ -27,16 +27,16 @@ const cardRatio = (uri: string) => {
 export function Talks() {
   const { heading, callout, items } = site.talks;
   return (
-    <section id="talks-workshops-section" className={styles.talks} data-nav-tone="dark" aria-labelledby="talks-workshops">
+    <section id="talks-workshops-section" className={`glow-bg ${styles.talks}`} data-nav-tone="dark" aria-labelledby="talks-workshops">
       <div className={`stage ${styles.inner}`}>
-        <Callout data={callout} className={styles.callout} />
+        <Callout data={callout} tail="right" className={styles.callout} />
         <h2 id="talks-workshops" className={styles.heading} data-reveal>
           {heading}
         </h2>
         <ul className={styles.grid}>
           {items.map((t) => (
             <li key={t.image} className={styles.card} tabIndex={0} style={cardRatio(t.image)}>
-              <Img uri={t.image} alt={t.title} sizes="(max-width: 760px) 100vw, 429px" className={styles.image} />
+              <Img uri={t.image} alt="" sizes="(max-width: 760px) 100vw, 429px" className={styles.image} />
               <div className={styles.details}>
                 <h3 className={`visually-hidden ${styles.title}`}>{t.title}</h3>
                 <p className={styles.host}>

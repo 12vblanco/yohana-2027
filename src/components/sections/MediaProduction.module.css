@@ -1,13 +1,21 @@
 .media {
   position: relative;
   background: var(--c-slate);
-  padding-bottom: 80px;
+  /* mirrors Exhibition: indigo top-right (glow-1 continues Exhibition's edge glow), gold left side and bottom */
+  --glow-1: rgba(80, 70, 200, 0.5);
+  --glow-1-at: 85% 0%;
+  --glow-1-size: 900px 700px;
+  --glow-2: rgba(221, 217, 42, 0.15);
+  --glow-2-at: 8% 92%;
+  --glow-3: rgba(221, 217, 42, 0.1);
+  --glow-3-at: 5% 45%;
+  --grain: 0.16;
+  /* no bottom padding: the photo strip runs to the section's edge and is the break into Talks */
   overflow: hidden;
 }
 
 .inner {
   z-index: 1;
-  padding-top: 40px;
 }
 .anchor {
   top: 0;
@@ -27,13 +35,14 @@
   font-size: var(--fs-subtitle);
   line-height: 1;
   color: var(--c-white);
-  margin-top: 20px;
+  margin-top: var(--sub-top);
 }
 
 .layouts {
   display: grid;
   grid-template-columns: 440fr 518fr;
   gap: 22px;
+  margin-bottom: var(--sub-bottom);
 }
 .layoutShow > div:first-child {
   aspect-ratio: auto;
@@ -41,36 +50,30 @@
   background: #3a3a3a;
 }
 
-.videoHeading {
-  margin-top: 180px;
-}
 .videos {
   padding: 0 61px 0 62px;
+  margin-bottom: var(--sub-bottom);
+}
+.videoHeading {
+}
+.photoHeading {
 }
 
-.photoHeading {
-  margin-top: 90px;
-}
 
 .photos {
   position: relative;
   z-index: 1;
-  /* keeps the Talks callout (pulled up into this section) clear of the gallery */
-  margin-bottom: 30px;
 }
 
 @media (max-width: 760px) {
   .callout {
-    margin: 2rem auto 2rem;
+    margin: 0 auto;
   }
   .layouts {
     grid-template-columns: 1fr;
   }
   .layoutShow > div:first-child {
-    height: 320px;
-  }
-  .videoHeading {
-    margin-top: 80px;
+    height: calc(320px - 5rem);
   }
   .videos {
     padding: 0;

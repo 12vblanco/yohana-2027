@@ -3,9 +3,8 @@
     "title": "Yohana Frias | Exhibition Designer",
     "description": "Yohana Frias is a collaborative exhibition designer passionate about arts, culture, and museums. MA Heritage and Exhibition Design (Edinburgh Napier), British Museum ITP fellow.",
     "name": "Yohana Frias",
-    "email": "yohanarosalesfrias@gmail.com",
-    "instagram": "",
-    "linkedin": ""
+    "emailObfuscated": "bW9jLmxpYW1nQHNhaXJmc2VsYXNvcmFuYWhveQ==",
+    "instagram": "https://www.instagram.com/yohanaworks/"
   },
   "nav": [
     {
@@ -54,7 +53,7 @@
     },
     "paragraphs": [
       "I believe museum exhibitions can change people: you walk in curious and leave with something that follows you home.",
-      "I’ve spent 11 years on curatorial teams, and I started as a passionate researcher who did everything under the sun. Field research and writing? Yes. Securing loans and transport permits? Why not. Preventive maintenance of objects? Sure. Design and layout? Loved it. Sewing textile bolsters, drilling mounts, changing light bulbs, and positioning track lights? Learned all of it. On opening day I literally rolled out the red carpet, then gave the talk and tour, photodocumenting the whole thing too.",
+      "I’ve spent {years} years on curatorial teams, and I started as a passionate researcher who did everything under the sun. Field research and writing? Yes. Securing loans and transport permits? Why not. Preventive maintenance of objects? Sure. Design and layout? Loved it. Sewing textile bolsters, drilling mounts, changing light bulbs, and positioning track lights? Learned all of it. On opening day I literally rolled out the red carpet, then gave the talk and tour, photodocumenting the whole thing too.",
       "Inspired by museums in the UK and across Europe, I later went back to school and earned an MA in Heritage and Exhibition Design from Edinburgh Napier University, with distinction. I am also a fellow of the British Museum International Training Programme. I lead a team of six in the exhibitions division of the National Museum of the Philippines and have contributed to 46 local and international exhibitions. Knowing the whole process, from the first field notes to opening day, shapes how I lead.",
       "I’m looking for my next chapter. Got a story that deserves a room of its own? Let’s talk."
     ],
@@ -62,10 +61,6 @@
       "itp": {
         "label": "British Museum ITP Bio",
         "href": "https://www.bmitpglobalnetwork.org/our-fellows/education/ma-yohana-rosales-frias/"
-      },
-      "cv": {
-        "label": "CV",
-        "href": "/docs/yohana-frias-cv.pdf"
       },
       "napier": {
         "label": "Edinburgh Napier University Profile",
@@ -853,7 +848,7 @@
         "href": "https://www.bmitpglobalnetwork.org/2024/06/07/mothertongue-celebrating-diversity/"
       },
       {
-        "src": "ff0023_0de8b3c12adf442b9d96316c53c7b206~mv2.jpeg",
+        "src": "local/hibla-ng-lahing-japan.jpg",
         "w": 6000,
         "h": 4000,
         "title": "Hibla ng Lahing Filipino Travelling Exhibition goes to Japan!",
@@ -904,7 +899,7 @@
     },
     "button": {
       "label": "Request a Copy",
-      "href": "mailto:yohanarosalesfrias@gmail.com?subject=Request%20for%20a%20Copy%20of%20Museum%20Thresholds%20Dissertation"
+      "subject": "Request for a Copy of Museum Thresholds Dissertation"
     }
   },
   "contact": {
@@ -912,7 +907,7 @@
     "background": "ff0023_ccf3951d5ea940238b0cbffa9b7c16d5~mv2.jpg"
   },
   "footer": {
-    "copyright": "© 2026 Yohana Frias. All rights reserved.",
+    "copyright": "© {year} Yohana Frias. All rights reserved.",
     "notice": "Unauthorised use or reproduction of materials on this site is prohibited without express written permission."
   }
 }

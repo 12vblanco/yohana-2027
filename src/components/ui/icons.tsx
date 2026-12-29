@@ -6,12 +6,6 @@ interface IconProps {
 
 const base = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 
-export const DownloadIcon = ({ className = '' }: IconProps) => (
-  <svg className={`${styles.icon} ${styles.download} ${className}`} viewBox="0 0 24 24" {...base} aria-hidden="true">
-    <path className={styles.shape} d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M4 17v3h16v-3" />
-  </svg>
-);
-
 export const MailIcon = ({ className = '' }: IconProps) => (
   <svg className={`${styles.icon} ${styles.mail} ${className}`} viewBox="0 0 24 24" {...base} aria-hidden="true">
     <rect className={styles.shape} x="3" y="5" width="18" height="14" rx="1" />
@@ -36,14 +30,6 @@ export const ArrowRight = ({ className = '' }: IconProps) => (
 export const Chevron = ({ dir, className = '' }: IconProps & { dir: 'left' | 'right' }) => (
   <svg className={`${styles.icon} ${styles.chevron} ${dir === 'left' ? styles.chevronLeft : styles.chevronRight} ${className}`} viewBox="0 0 24 24" {...base} strokeWidth={2.75} aria-hidden="true">
     <path className={styles.shape} d={dir === 'left' ? 'm15 5-7 7 7 7' : 'm9 5 7 7-7 7'} />
-  </svg>
-);
-
-export const LinkedInIcon = ({ className = '' }: IconProps) => (
-  <svg className={`${styles.icon} ${styles.linkedin} ${className}`} viewBox="0 0 24 24" {...base} strokeWidth={2} aria-hidden="true">
-    <rect className={styles.shape} x="3" y="3" width="18" height="18" rx="5" />
-    <path className={styles.shape} d="M8 10.5V16.5M12 16.5v-3.5a2.25 2.25 0 0 1 4.5 0v3.5M12 10.5v6" />
-    <circle className={styles.shape} cx="8" cy="7.6" r="0.6" fill="currentColor" stroke="none" />
   </svg>
 );
 

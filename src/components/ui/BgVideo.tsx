@@ -1,16 +1,21 @@
 import { useEffect, useRef } from 'react';
 import { videoSrc } from '../../content';
+import { useMotionPaused } from '../../lib/motion';
 import styles from './BgVideo.module.css';
 
-/** Muted looping background video with the halftone grid overlay. Loads + plays only while in view. */
+/** Muted looping background video with the halftone grid overlay. Loads + plays only while in view and motion is on. */
 export function BgVideo({ id, grid = true }: { id: string; grid?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null);
   const { src, poster } = videoSrc(id);
+  const motionPaused = useMotionPaused();
 
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (motionPaused) {
+      v.pause();
+      return;
+    }
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
@@ -24,7 +29,7 @@ export function BgVideo({ id, grid = true }: { id: string; grid?: boolean }) {
     );
     io.observe(v);
     return () => io.disconnect();
-  }, [src]);
+  }, [src, motionPaused]);
 
   return (
     <div className={styles.wrap} aria-hidden="true">

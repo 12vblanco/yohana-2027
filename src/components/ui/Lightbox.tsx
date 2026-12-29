@@ -57,8 +57,8 @@ export function Lightbox({ items, index, onChange }: Props) {
           )}
         </figure>
       )}
-      <button className={styles.close} onClick={() => onChange(null)} aria-label="Close">
-        ×
+      <button className={styles.close} onClick={() => onChange(null)} aria-label="Close image viewer">
+        <span aria-hidden="true">×</span>
       </button>
       {items.length > 1 && (
         <>

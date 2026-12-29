@@ -1,0 +1,27 @@
+/* plain text over the hero video (dark halo for legibility); yellow while motion is paused */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--c-white);
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.8), 0 1px 1px rgba(0, 0, 0, 0.8);
+  font-family: var(--f-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: calc(var(--fs-nav) * 0.9);
+  cursor: pointer;
+  transition: color var(--dur) var(--ease);
+}
+.toggle:hover,
+.toggle[data-paused] {
+  color: var(--c-yellow);
+}
+.icon {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.8));
+}

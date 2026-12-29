@@ -9,7 +9,7 @@ import styles from './ExhibitionDesign.module.css';
 export function ExhibitionDesign() {
   const { heading, floorPlans, callout, concepts, recent, portfolio } = site.exhibitionDesign;
   return (
-    <section id="exhibition-design-section" className={styles.section} data-nav-tone="dark" aria-labelledby="exhibition-design">
+    <section id="exhibition-design-section" className={`glow-bg ${styles.section}`} data-nav-tone="dark" aria-labelledby="exhibition-design">
       <StripHeader tone="dark" id="exhibition-design" title={heading} />
 
       <div className={styles.paper}>
@@ -17,7 +17,7 @@ export function ExhibitionDesign() {
           <h3 className={styles.subheading} data-reveal>{floorPlans.heading}</h3>
           <Carousel3D items={floorPlans.items} label={floorPlans.heading} />
 
-          <Callout data={callout} className={styles.callout} />
+          <Callout data={callout} tail="right" className={styles.callout} />
 
           <h3 className={styles.subheading} data-reveal>{concepts.heading}</h3>
           <Carousel3D items={concepts.items} label={concepts.heading} direction={-1} />

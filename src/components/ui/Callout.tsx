@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import type { CSSProperties } from 'react';
 import type { Callout as CalloutData } from '../../content/types';
 import { useInView } from '../../lib/useInView';
@@ -17,14 +18,16 @@ interface Props {
  */
 export function Callout({ data, tail = 'left', className = '', style }: Props) {
   const [ref, inView] = useInView<HTMLElement>();
+  const titleId = useId();
   return (
     <aside
       ref={ref}
       className={`${styles.callout} ${styles[tail]} ${inView ? styles.shown : styles.pending} ${className}`}
       style={style}
       tabIndex={0}
+      aria-labelledby={titleId}
     >
-      <p className={styles.title}>{data.title}</p>
+      <p id={titleId} className={styles.title}>{data.title}</p>
       <p className={styles.body}>{data.body}</p>
     </aside>
   );

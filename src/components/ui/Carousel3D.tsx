@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react';
 import type { GalleryItem } from '../../content/types';
+import { useMotionPaused } from '../../lib/motion';
 import { Img } from './Img';
 import { Lightbox } from './Lightbox';
 import { Chevron } from './icons';
@@ -67,12 +68,13 @@ export function Carousel3D(props: ImageProps | CustomProps) {
   const moved = useRef(false);
   const [paused, setPaused] = useState(false);
   const n = items.length;
+  const motionPaused = useMotionPaused();
+  const rotating = autoplay && n > 1 && !paused && !motionPaused && drag === null && lightbox === null;
 
   useEffect(() => {
-    if (!autoplay || n < 2 || paused || drag !== null || lightbox !== null) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!rotating) return;
     return onTick(() => setActive((a) => (a + direction + n) % n));
-  }, [autoplay, n, paused, drag, lightbox, direction]);
+  }, [rotating, n, direction]);
 
   // signed (fractional while dragging) distance from the centre, wrapped around
   const offset = (i: number) => {
@@ -142,26 +144,28 @@ export function Carousel3D(props: ImageProps | CustomProps) {
                 else if (onOpen) onOpen(i);
                 else setLightbox(i);
               }}
-              aria-label={Math.round(d) === 0 ? `${openLabel} ${item.title}` : `Show ${item.title}`}
+              aria-label={`${Math.round(d) === 0 ? openLabel : 'Show'} ${item.title} (${i + 1} of ${n})`}
+              aria-current={Math.round(d) === 0 || undefined}
               tabIndex={hidden ? -1 : 0}
             >
               {renderSlide ? (
                 renderSlide(i)
               ) : (
-                <Img uri={gallery![i].src} alt={item.title} sizes="(max-width: 980px) 70vw, 420px" className={styles.image} />
+                <Img uri={gallery![i].src} alt="" sizes="(max-width: 980px) 70vw, 420px" className={styles.image} />
               )}
             </button>
           );
         })}
       </div>
-      <button className={`${styles.arrow} ${styles.prev}`} onClick={() => setActive((active - 1 + n) % n)} aria-label="Previous">
+      <button className={`${styles.arrow} ${styles.prev}`} onClick={() => setActive((active - 1 + n) % n)} aria-label={`Previous: ${label}`}>
         <Chevron dir="left" />
       </button>
-      <button className={`${styles.arrow} ${styles.next}`} onClick={() => setActive((active + 1) % n)} aria-label="Next">
+      <button className={`${styles.arrow} ${styles.next}`} onClick={() => setActive((active + 1) % n)} aria-label={`Next: ${label}`}>
         <Chevron dir="right" />
       </button>
       {caption && (
-        <p className={styles.caption} aria-live="polite">
+        // announced only when the visitor turns the carousel, not on every automatic turn
+        <p className={styles.caption} aria-live={rotating ? 'off' : 'polite'}>
           {items[active].title}
         </p>
       )}

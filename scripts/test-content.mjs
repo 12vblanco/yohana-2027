@@ -15,7 +15,7 @@ const cases = {
   'unknown local image': (s) => (s.caseStudy.image.src = 'local/missing.jpg'),
   'bad YouTube id': (s) => (s.mediaProduction.videos.items[0].youtubeId = 'nope'),
   'relative link': (s) => (s.about.links.itp.href = 'www.example.com'),
-  'missing local file': (s) => (s.about.links.cv.href = '/docs/missing.pdf'),
+  'missing local file': (s) => (s.about.links.itp.href = '/docs/missing.pdf'),
   'missing background video': (s) => (s.hero.video = 'ff0023_missing'),
 };
 

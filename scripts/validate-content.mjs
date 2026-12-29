@@ -11,7 +11,6 @@ const media = JSON.parse(readFileSync(`${ROOT}src/content/media.json`, 'utf8'));
 // Broken on Wix itself (HTTP 403); components skip them. Remove once Yohana re-supplies the files.
 const KNOWN_MISSING = new Set([
   'ff0023_7e7502cbf2a24ea7bca761e93c6cb46b~mv2.jpeg',
-  'ff0023_0de8b3c12adf442b9d96316c53c7b206~mv2.jpeg',
 ]);
 
 const errors = [];
@@ -21,7 +20,7 @@ const walk = (node, path) => {
   if (typeof node !== 'string') return;
   const isMedia = /^(ff0023_[a-f0-9]{32}~mv2\.\w+|local\/.+\.\w+)$/.test(node);
   if (isMedia && !media[node] && !KNOWN_MISSING.has(node)) errors.push(`${path}: media "${node}" not in media.json (run assets:fetch or add-image)`);
-  if (/\.(href|instagram|linkedin)$/.test(path) && node && !/^(https?:|mailto:|\/)/.test(node)) errors.push(`${path}: link "${node}" is not absolute`);
+  if (/\.(href|instagram)$/.test(path) && node && !/^(https?:|mailto:|\/)/.test(node)) errors.push(`${path}: link "${node}" is not absolute`);
   if (/\.href$/.test(path) && node.startsWith('/') && !existsSync(`${ROOT}public${node}`)) errors.push(`${path}: file public${node} missing`);
   if (/\.youtubeId$/.test(path) && !/^[\w-]{11}$/.test(node)) errors.push(`${path}: bad YouTube id "${node}"`);
 };

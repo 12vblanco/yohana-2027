@@ -33,9 +33,12 @@ for (const id of ['introduction', 'exhibition-design', 'media-production', 'talk
 
 // carousel: clicking the centre slide opens the lightbox
 await page.evaluate(() => scrollTo(0, 0));
-const center = page.locator('[aria-label^="Open St. Kilda"]').first();
-await center.scrollIntoViewIfNeeded();
-await center.click();
+// hovering pauses the autoplay; then click whichever slide is in the centre (only it has an "Open …" label)
+const carousel = page.locator('[aria-roledescription="carousel"]').first();
+await carousel.scrollIntoViewIfNeeded();
+await carousel.hover();
+await page.waitForTimeout(800);
+await carousel.locator('button[aria-label^="Open"]').first().click();
 if (!(await page.locator('dialog[open]').count())) problems.push('carousel lightbox did not open');
 await page.keyboard.press('Escape');
 

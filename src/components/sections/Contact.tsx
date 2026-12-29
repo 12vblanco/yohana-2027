@@ -1,16 +1,18 @@
 import { resolveMedia, site } from '../../content';
-import { InstagramIcon, LinkedInIcon, MailIcon } from '../ui/icons';
+import { mailtoProps } from '../../lib/email';
+import { useToday } from '../../lib/today';
+import { InstagramIcon, MailIcon } from '../ui/icons';
 import styles from './Contact.module.css';
 
 export function Contact() {
   const { heading, background } = site.contact;
-  const { email, instagram, linkedin } = site.meta;
+  const { instagram } = site.meta;
   // a profile without a URL yet still shows its icon, just not as a link
   const socials = [
     { label: 'Instagram', href: instagram, Icon: InstagramIcon },
-    { label: 'LinkedIn', href: linkedin, Icon: LinkedInIcon },
   ];
   const bg = resolveMedia(background);
+  const year = new Date(useToday()).getFullYear();
   return (
     <footer id="contact" className={styles.contact} data-nav-tone="light" aria-labelledby="contact-heading">
       {bg && <div className={styles.bg} style={{ backgroundImage: `url(${bg.url(1920)})` }} aria-hidden="true" />}
@@ -20,14 +22,14 @@ export function Contact() {
         </h2>
         <ul className={styles.icons}>
           <li className={styles.iconItem}>
-            <a className={styles.iconLink} href={`mailto:${email}`} aria-label={`Email ${site.meta.name}`}>
+            <a className={styles.iconLink} {...mailtoProps()} aria-label={`Email ${site.meta.name}`}>
               <MailIcon className={styles.iconSvg} />
             </a>
           </li>
           {socials.map(({ label, href, Icon }) => (
             <li key={label} className={styles.iconItem}>
               {href ? (
-                <a className={styles.iconLink} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
+                <a className={styles.iconLink} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} (opens in a new tab)`}>
                   <Icon className={styles.iconSvg} />
                 </a>
               ) : (
@@ -39,7 +41,7 @@ export function Contact() {
           ))}
         </ul>
         <p className={styles.legal}>
-          {site.footer.copyright}
+          {site.footer.copyright.replace('{year}', String(year))}
           <br className={styles.break} />
           {site.footer.notice}
         </p>

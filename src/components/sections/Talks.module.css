@@ -1,10 +1,17 @@
 .talks {
   position: relative;
-  padding: 0 0 70px;
+  /* violet light top-left, faint gold mid-right, blue bottom-left (Blogs carries it on) */
+  --glow-1: rgba(130, 60, 210, 0.45);
+  --glow-1-at: 12% 0%;
+  --glow-2: rgba(40, 50, 180, 0.4);
+  --glow-2-at: 20% 100%;
+  --glow-3: rgba(221, 217, 42, 0.08);
+  --glow-3-at: 90% 45%;
+  padding: var(--section-top) 0 var(--section-bottom);
 }
 
 .callout {
-  margin: -85px 0 60px calc(var(--rule-x) + 32px);
+  margin: 0 0 var(--sub-bottom) calc(var(--rule-x) + 32px);
 }
 
 .heading {
@@ -23,7 +30,7 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 9px;
-  margin: -8px 0 0 89px;
+  margin: var(--sub-bottom) 0 0 89px;
   padding: 0;
   list-style: none;
   max-width: 867px;
@@ -54,15 +61,16 @@
   font-family: var(--f-serif);
   font-size: 13px;
   line-height: 18px;
+  /* hidden with opacity only, so screen readers still read host + outline */
   opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.4s ease-in-out, visibility 0.4s;
+  pointer-events: none;
+  transition: opacity 0.4s ease-in-out;
 }
 .card:hover .details,
 .card:focus-visible .details,
 .card:focus-within .details {
   opacity: 1;
-  visibility: visible;
+  pointer-events: auto;
 }
 .host {
 }
@@ -81,31 +89,29 @@
   list-style: circle;
 }
 
-@media (hover: none) {
-  .card {
-    aspect-ratio: auto;
-  }
-  .image {
-    aspect-ratio: var(--ratio, 16 / 9);
-    height: auto;
-  }
+/* touch screens and phones: the cards show their image only; host + outline stay available to screen readers */
+@media (hover: none), (max-width: 760px) {
   .details {
-    position: static;
-    min-height: 0;
-    opacity: 1;
-    visibility: visible;
+    position: absolute !important;
+    inset: auto;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 }
 
 @media (max-width: 760px) {
   .callout {
-    margin: -60px auto 50px;
+    margin: 0 auto var(--sub-bottom);
   }
   .heading {
     margin-left: 1.25rem;
   }
   .grid {
     grid-template-columns: 1fr;
-    margin-left: 1.25rem;
+    margin: var(--sub-bottom) auto 0;
   }
 }

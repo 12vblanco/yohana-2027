@@ -23,57 +23,25 @@
   margin-left: 0.8rem;
 }
 
-.signature {
-  width: 33px;
-  height: 38px;
-  overflow: visible;
-}
-.signaturePath {
-  fill: none;
-  stroke: var(--c-white);
-  stroke-width: 2.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1 2;
-  /* delay + duration are set per stroke inline */
-  animation: write 0.6s cubic-bezier(0.4, 0, 0.6, 1) both;
-}
-.signatureDot {
-  fill: var(--c-white);
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: dot 0.18s ease-out both;
-}
-
-@keyframes write {
-  from {
-    stroke-dashoffset: 1;
-    opacity: 0;
-  }
-  1% {
-    opacity: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-}
-@keyframes dot {
-  from {
-    opacity: 0;
-    transform: scale(0.2);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 .hero {
   position: relative;
   height: 615px;
   overflow: hidden;
   background: #1a1a1a;
+}
+
+/* pause-motion switch, bottom-left corner of the hero */
+.motion {
+  position: absolute;
+  left: 16px;
+  bottom: 12px;
+  z-index: 2;
+}
+/* below 760px the About callout overlaps the hero bottom: sit above it */
+@media (max-width: 760px) {
+  .motion {
+    bottom: 60px;
+  }
 }
 
 /* dark scrim between the video and the text so the copy stays readable */
@@ -147,19 +115,33 @@
   .brand {
     margin-left: 0;
   }
+  /* even scrim: the copy sits in the middle of the video */
   .hero::after {
-    background: linear-gradient(0deg, rgba(3, 3, 26, 0.7) 0%, rgba(3, 3, 26, 0.35) 60%, rgba(3, 3, 26, 0.5) 100%);
+    background: rgba(3, 3, 26, 0.5);
   }
-  .intro {
-    left: 1.25rem;
-    right: 0;
-    top: 22%;
-    font-size: 1rem;
+  /* phones: headline on top, intro under it, both centred over the video
+     (bottom padding keeps them clear of the About callout that overlaps the hero) */
+  .inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1.25rem;
+    padding-bottom: 40px;
+    text-align: center;
+  }
+  .intro,
+  .headline {
+    position: static;
+    max-width: 100%;
   }
   .headline {
-    left: 1.25rem;
-    right: 0;
-    top: auto;
-    bottom: 10%;
+    order: -1;
+    animation-delay: 0.2s;
+  }
+  .intro {
+    max-width: 22rem;
+    font-size: 1rem;
+    animation-delay: 0.45s;
   }
 }

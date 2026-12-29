@@ -1,7 +1,13 @@
 .about {
   position: relative;
   background: var(--c-paper);
-  padding: 126px 0 105px;
+  /* warm gold light top-left, pale light bottom-right */
+  --glow-1: rgba(221, 217, 42, 0.16);
+  --glow-1-at: 8% 0%;
+  --glow-2: rgba(255, 255, 255, 0.6);
+  --glow-2-at: 92% 100%;
+  --grain: 0.1;
+  padding: var(--section-top) 0 var(--section-bottom);
 }
 
 .grid {
@@ -14,7 +20,7 @@
 .callout {
   position: absolute !important;
   right: 22px;
-  top: -195px;
+  top: calc(-1 * var(--callout-overlap) - var(--section-top));
 }
 
 .side {
@@ -31,15 +37,8 @@
 
 .buttons {
   display: grid;
-  grid-template-columns: 1fr 58px;
-  gap: 14px 8px;
+  gap: 14px;
   margin-top: 15px;
-}
-.wide {
-  grid-column: 1 / -1;
-}
-.cv {
-  padding: 0 6px;
 }
 
 /* yellow vertical rule between the two columns */
@@ -75,25 +74,33 @@
 }
 
 @media (max-width: 860px) {
-  .about {
-    padding-top: 0;
-  }
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr); /* never wider than the screen (the callout's fixed width would force it) */
     row-gap: 3rem;
     padding-left: 0;
   }
   .callout {
     position: relative !important;
     right: auto;
-    top: -40px;
-    justify-self: end;
-    margin-bottom: -40px;
+    top: calc(-1 * var(--callout-overlap) - var(--section-top));
+    justify-self: center;
+    margin-bottom: calc(-1 * var(--callout-overlap) - var(--section-top));
   }
+  /* column as wide as the longest button; the photo matches it (width 0 + min-width 100%: it takes no part in sizing) */
   .side {
     padding-top: 0;
     justify-self: center;
-    width: 274px;
+    width: fit-content;
+    max-width: 100%;
+  }
+  .photo {
+    width: 0;
+    min-width: 100%;
+  }
+  /* the narrowest phones: a label wraps rather than spilling past the column */
+  .buttons > a {
+    white-space: normal;
+    text-align: center;
   }
   .text::before {
     left: -1rem;

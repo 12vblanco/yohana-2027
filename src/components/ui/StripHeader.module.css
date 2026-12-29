@@ -33,3 +33,18 @@
     left: 1.25rem;
   }
 }
+/* no video: the band is just the title, with the section's top space above it */
+.strip:not(.withVideo) {
+  height: auto;
+  padding-top: var(--section-top);
+}
+.strip:not(.withVideo) .title {
+  position: static;
+  margin-left: calc(var(--rule-x) + 39px);
+}
+@media (max-width: 760px) {
+  .strip:not(.withVideo) .title {
+    margin-left: 0;
+    max-width: none;
+  }
+}

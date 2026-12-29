@@ -1,6 +1,12 @@
 .blogs {
   position: relative;
-  padding: 90px 0 130px;
+  /* blue top-left (continues Talks), violet bottom-right */
+  --glow-1: rgba(40, 50, 180, 0.4);
+  --glow-1-at: 20% 0%;
+  --glow-2: rgba(130, 60, 210, 0.4);
+  --glow-2-at: 88% 100%;
+  /* bottom also clears the case study's ripped edge (55px) */
+  padding: var(--section-top) 0 calc(55px + var(--section-bottom));
 }
 
 .heading {
@@ -19,7 +25,7 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 32px 6px;
-  margin: -8px 0 0 66px;
+  margin: var(--sub-bottom) 0 0 66px;
   padding: 0;
   list-style: none;
   max-width: 914px;
@@ -89,6 +95,6 @@ a.card:hover .title {
   }
   .grid {
     grid-template-columns: 1fr;
-    margin-left: 1.25rem;
+    margin: var(--sub-bottom) auto 0;
   }
 }

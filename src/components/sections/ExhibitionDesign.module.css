@@ -1,5 +1,4 @@
 .paper {
-  padding: 60px 0 40px;
 }
 
 .subheading {
@@ -11,16 +10,17 @@
   font-size: var(--fs-subtitle);
   line-height: 1;
   color: var(--c-white);
+  margin-top: var(--sub-top);
   margin-bottom: -0.1em;
 }
 
 .callout {
-  margin: 40px 0 110px calc(var(--rule-x) + 32px);
+  margin: var(--sub-bottom) 0 0 calc(var(--rule-x) + 32px);
 }
 
 .recent {
   position: relative;
-  padding: 98px 0 110px;
+  padding: var(--sub-bottom) 0 var(--section-bottom);
 }
 
 .recentInner {
@@ -35,21 +35,33 @@
 }
 
 .portfolio {
-  margin-top: 85px;
+  margin-top: var(--sub-bottom);
   min-width: 251px;
 }
 
 @media (max-width: 760px) {
+  .callout {
+    margin: var(--sub-bottom) auto 0;
+  }
   .slideshow {
     margin-left: 0;
-  }
-  .callout {
-    margin: 40px auto 80px;
+    --caption-lines: 5;
   }
 }
 
 .section {
   background: var(--c-slate);
+  /* gold light top-left, indigo on the right; glow-3 straddles the edge with Media (same values there) so they join seamlessly */
+  --glow-1: rgba(221, 217, 42, 0.17);
+  --glow-1-at: 8% 4%;
+  --glow-2: rgba(80, 70, 200, 0.35);
+  --glow-2-at: 95% 38%;
+  --glow-3: rgba(80, 70, 200, 0.5);
+  --glow-3-at: 85% 100%;
+  --glow-3-size: 900px 700px;
+  --grain: 0.16;
+  /* side slides of the 3D carousels reach past the screen edge on narrow screens */
+  overflow-x: clip;
   /* carousels and slideshow sit on a dark background here */
   --carousel-ink: var(--c-white);
   --carousel-arrow: #b5b5b5;

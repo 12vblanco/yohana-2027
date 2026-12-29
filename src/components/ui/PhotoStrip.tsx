@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { PhotoItem } from '../../content/types';
 import { resolveMedia } from '../../content';
+import { useMotionPaused } from '../../lib/motion';
 import { Img } from './Img';
 import { Lightbox } from './Lightbox';
 import { Chevron } from './icons';
@@ -54,7 +55,7 @@ function buildGroups(photos: Photo[]): Group[] {
  * Endless photo ribbon (replaces Wix Pro Gallery slider): a horizontal collage, every photo at its own
  * aspect ratio, drifting slowly left on a loop. Pauses on hover/focus; arrows nudge it; click opens the lightbox.
  */
-export function PhotoStrip({ items }: { items: PhotoItem[] }) {
+export function PhotoStrip({ items, label }: { items: PhotoItem[]; label: string }) {
   const [lightbox, setLightbox] = useState<number | null>(null);
   const available = useMemo(() => items.filter((p) => resolveMedia(p.src)), [items]);
   const groups = useMemo(() => buildGroups(available.map((p, i) => ({ p, i }))), [available]);
@@ -64,9 +65,13 @@ export function PhotoStrip({ items }: { items: PhotoItem[] }) {
   const offset = useRef(0);
   const paused = useRef(false);
   const nudge = useRef<{ from: number; to: number; start: number } | null>(null);
+  const motionPaused = useMotionPaused();
+  const still = useRef(motionPaused);
+  useEffect(() => {
+    still.current = motionPaused;
+  }, [motionPaused]);
 
   useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let frame = 0;
     let last = performance.now();
     let inView = false;
@@ -84,7 +89,7 @@ export function PhotoStrip({ items }: { items: PhotoItem[] }) {
         const t = Math.min((now - start) / NUDGE_MS, 1);
         offset.current = from + (to - from) * (1 - Math.pow(1 - t, 3));
         if (t === 1) nudge.current = null;
-      } else if (!reduce && !paused.current && lightbox === null) {
+      } else if (!still.current && !paused.current && lightbox === null) {
         offset.current += SPEED * dt;
       }
       const el = lane.current;
@@ -111,6 +116,8 @@ export function PhotoStrip({ items }: { items: PhotoItem[] }) {
     <div
       ref={wrap}
       className={styles.wrap}
+      role="region"
+      aria-label={label}
       onMouseEnter={() => (paused.current = true)}
       onMouseLeave={() => (paused.current = false)}
       onFocus={() => (paused.current = true)}
@@ -130,8 +137,12 @@ export function PhotoStrip({ items }: { items: PhotoItem[] }) {
                   aria-hidden={copy === 1 || undefined}
                   tabIndex={copy === 1 ? -1 : 0}
                 >
-                  <Img uri={p.src} alt={copy === 1 ? '' : p.alt} sizes="480px" className={styles.image} />
-                  {p.alt && <span className={styles.label}>{p.alt}</span>}
+                  <Img uri={p.src} alt="" sizes="480px" className={styles.image} />
+                  {p.alt && (
+                    <span className={styles.label} aria-hidden="true">
+                      {p.alt}
+                    </span>
+                  )}
                 </button>
               );
               const [a, b, c] = g.photos;

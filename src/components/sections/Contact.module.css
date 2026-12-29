@@ -1,7 +1,6 @@
 .contact {
   position: relative;
   background: #e8e6e6;
-  min-height: 419px;
   display: flex;
   align-items: center;
   scroll-margin-top: 0;
@@ -17,7 +16,8 @@
 
 .inner {
   z-index: 1;
-  padding: 90px 0 50px;
+  /* top also clears the case study's ripped edge (55px) */
+  padding: calc(55px + var(--section-top)) 0 var(--section-bottom);
   text-align: center;
 }
 
@@ -64,4 +64,10 @@
   font-size: var(--fs-body);
   line-height: 1.4;
   color: var(--c-ink);
+}
+
+@media (max-width: 760px) {
+  .legal {
+    margin-top: 2rem;
+  }
 }

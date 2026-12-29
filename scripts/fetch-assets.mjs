@@ -11,8 +11,7 @@ const ROOT = new URL('../', import.meta.url).pathname;
 const CACHE = `${ROOT}scripts/out/originals/`;
 const MEDIA = `${ROOT}public/media/`;
 const VIDEO = `${ROOT}public/media/video/`;
-const DOCS = `${ROOT}public/docs/`;
-for (const d of [CACHE, MEDIA, VIDEO, DOCS]) mkdirSync(d, { recursive: true });
+for (const d of [CACHE, MEDIA, VIDEO]) mkdirSync(d, { recursive: true });
 
 const WIDTHS = [640, 1280, 1920];
 
@@ -28,7 +27,6 @@ const VIDEOS = [
   'ff0023_14c4574d337346c0bb26889fee3778f7',
   'ff0023_c5a524d5a3864355ada90b9368555c15',
 ];
-const CV_URL = 'https://947aad1f-ae00-4793-a28b-a88c6714de6c.filesusr.com/ugd/ff0023_e6bfd2700ca4445c90676054f27cdaa2.pdf';
 
 async function download(url, dest) {
   if (existsSync(dest)) return;
@@ -105,5 +103,3 @@ for (const v of VIDEOS) {
   }
 }
 
-await download(CV_URL, `${DOCS}yohana-frias-cv.pdf`);
-console.log('cv done');

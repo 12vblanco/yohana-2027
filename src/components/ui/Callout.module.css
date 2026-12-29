@@ -93,8 +93,9 @@
 
 /* entrance: the bubble tilts upright, pivoting on its tail corner, then the title rises in.
    fill-mode backwards only, so the hover opacity swap is untouched afterwards */
-.pending {
-  visibility: hidden;
+/* opacity, not visibility: screen readers can still reach a callout before it is scrolled into view; no JS = always shown */
+:global(.js) .pending {
+  opacity: 0;
 }
 .shown {
   transform-origin: var(--origin);

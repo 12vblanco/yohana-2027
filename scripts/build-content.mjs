@@ -117,7 +117,7 @@ const site = {
     title: 'Yohana Frias | Exhibition Designer',
     description: 'Yohana Frias is a collaborative exhibition designer passionate about arts, culture, and museums. MA Heritage and Exhibition Design (Edinburgh Napier), British Museum ITP fellow.',
     name: 'Yohana Frias',
-    email: 'yohanarosalesfrias@gmail.com',
+    emailObfuscated: 'bW9jLmxpYW1nQHNhaXJmc2VsYXNvcmFuYWhveQ==', // reversed + base64, see src/lib/email.ts
     instagram: 'http://instagram.com/yohanafrias23',
   },
   nav: [
@@ -141,7 +141,6 @@ const site = {
     paragraphs: paragraphs('dataItem-lz8b6dk5'),
     links: {
       itp: { label: 'British Museum ITP Bio', href: linkOf('comp-lxg70yyc') },
-      cv: { label: 'CV', href: '/docs/yohana-frias-cv.pdf' },
       napier: { label: 'Edinburgh Napier University Profile', href: linkOf('comp-mxy1g8lb') },
       portfolio: { label: 'Design Development Portfolio', href: linkOf('comp-mxyep6ou') },
     },
@@ -184,7 +183,7 @@ const site = {
     subtitle: paragraphs('dataItem-lzpwxslz1')[0],
     abstract: paragraphs('dataItem-lzpwxslz1').slice(1).join('\n'),
     image: { src: 'ff0023_3faaf717a705411c9001b9e7bc646f80~mv2.jpg', alt: 'Cover of the dissertation "Museum Thresholds: Comparison of the two lobbies of the National Museum of Scotland"' },
-    button: { label: 'Request a Copy', href: linkOf('comp-lzpwxsjp') },
+    button: { label: 'Request a Copy', subject: decodeURIComponent(linkOf('comp-lzpwxsjp').split('subject=')[1] ?? '') },
   },
   contact: {
     heading: 'Planning an exhibition? Get in touch!',

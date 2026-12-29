@@ -82,8 +82,100 @@
     color: var(--c-yellow);
   }
 }
+/* phone menu: burger button top-right, full-screen list of sections */
+.burger,
+.menu {
+  display: none;
+}
 @media (max-width: 640px) {
   .nav {
     display: none;
+  }
+  .burger {
+    position: fixed;
+    top: 6px;
+    right: 10px;
+    z-index: 110;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(3, 3, 26, 0.75);
+    cursor: pointer;
+  }
+  .burgerBar {
+    width: 20px;
+    height: 2px;
+    background: var(--c-white);
+    transition: transform var(--dur) var(--ease), opacity var(--dur) var(--ease);
+  }
+  /* bars fold into an X while open */
+  .burgerOpen .burgerBar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .burgerOpen .burgerBar:nth-child(2) {
+    opacity: 0;
+  }
+  .burgerOpen .burgerBar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: rgba(3, 3, 26, 0.96);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--dur) var(--ease), visibility var(--dur);
+  }
+  .menuOpen {
+    opacity: 1;
+    visibility: visible;
+  }
+  .menuList {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+  }
+  .menuItem {
+  }
+  .menuLink {
+    display: block;
+    padding: 0.7rem 1.5rem;
+    color: var(--c-white);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-family: var(--f-sans);
+    font-size: 1.125rem;
+  }
+  .menuLink[aria-current] {
+    color: var(--c-yellow);
+  }
+  /* signature + name, bottom-left of the open menu */
+  .menuBrand {
+    position: absolute;
+    left: 1.25rem;
+    bottom: calc(1.25rem + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 0;
+    color: var(--c-white);
+    font-family: var(--f-sans);
+    font-weight: 500;
+    font-size: 1.5rem;
+  }
+  .menuSignature {
+    flex: none;
   }
 }

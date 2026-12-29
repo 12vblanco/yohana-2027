@@ -923,5 +923,17 @@
       1358
     ],
     "placeholder": "data:image/webp;base64,UklGRhQBAABXRUJQVlA4WAoAAAAQAAAADwAAEAAAQUxQSLsAAAABgGPb2rHnvM/32/5T23aZlTKp7AzAtjvbZmknA8hKnTH9HEJETACxKy1qIY7ehvbmlvCtbYlwv9vU1xW2t3P0z2V6vUtFABTupd8050b+cxMGnWak+KdisdBxaLRdjiE6al8yWCt0HFhh8tLE3KlJWC50HNiQ8Y+jzZddlwo5NHjvhqjqpOatgNUC50bZUzUaaGS9VS4U6b8+0hGUQvAe/Ccx+rR8ehh6cLJxdQy4EvwRgz4FQtQCqKgBAFZQOCAyAAAAUAMAnQEqEAARAD7tYqlNqaWjojAIATAdiWkAAF3wech6jwAA/vDqwkwQq3LTnfUrgAA="
+  },
+  "local/hibla-ng-lahing-japan.jpg": {
+    "id": "local-hibla-ng-lahing-japan",
+    "width": 6000,
+    "height": 4000,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2400
+    ],
+    "placeholder": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoQAAsAA4BaJaACdAEQ9I2OVDgAAP7mnDYPua92tyEMp2IbX7W/uGhw44JySo7/3dd0jMW1ODyn/kA9ji2+qp6KtmQAC9LOO0GNOnRvvkLgAA=="
   }
 }

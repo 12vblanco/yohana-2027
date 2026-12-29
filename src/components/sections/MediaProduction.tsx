@@ -8,7 +8,7 @@ import styles from './MediaProduction.module.css';
 export function MediaProduction() {
   const { heading, callout, designLayout, videos, photography } = site.mediaProduction;
   return (
-    <section id="media-production-section" className={styles.media} data-nav-tone="dark" aria-labelledby="media-production">
+    <section id="media-production-section" className={`glow-bg ${styles.media}`} data-nav-tone="dark" aria-labelledby="media-production">
       <div className={`stage ${styles.inner}`}>
         {/* no visible heading: kept for screen readers and as the dot-nav anchor */}
         <h2 id="media-production" className={`visually-hidden ${styles.anchor}`}>
@@ -31,7 +31,7 @@ export function MediaProduction() {
         <h3 className={`${styles.subheading} ${styles.photoHeading}`} data-reveal>{photography.heading}</h3>
       </div>
       <div className={styles.photos}>
-        <PhotoStrip items={photography.items} />
+        <PhotoStrip items={photography.items} label={photography.heading} />
       </div>
     </section>
   );
