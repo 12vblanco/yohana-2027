@@ -3,10 +3,11 @@
   width: 100%;
   padding-top: 1rem;
   container-type: inline-size;
-  /* the centre slide is scaled 1.2x: leave room for the extra 10% above and below */
+  /* the centre slide is scaled 1.2x by default: leave room for the extra 10% above and below */
   --slide-w: min(420px, 62cqw);
-  --slide-h: calc(var(--slide-w) * 11 / 16);
-  --grow: calc(var(--slide-h) * 0.1);
+  /* slide shape + colours can be overridden by the parent (className) */
+  --slide-h: calc(var(--slide-w) * var(--carousel-ratio-h, 11) / var(--carousel-ratio-w, 16));
+  --grow: calc(var(--slide-h) * var(--carousel-grow, 0.1));
 }
 
 .track {
@@ -30,11 +31,11 @@
   top: var(--grow);
   left: 50%;
   width: var(--slide-w);
-  aspect-ratio: 16 / 11;
+  aspect-ratio: var(--carousel-ratio-w, 16) / var(--carousel-ratio-h, 11);
   margin-left: calc(var(--slide-w) / -2);
   padding: 0;
   border: 0;
-  background: #f4f4f4;
+  background: var(--carousel-slide-bg, #f4f4f4);
   cursor: inherit;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
   transition: transform 600ms var(--ease), opacity 600ms var(--ease);
@@ -49,19 +50,20 @@
 .arrow {
   position: absolute;
   top: calc(1rem + var(--grow) + var(--slide-h) / 2);
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   padding: 4px;
   transform: translateY(-50%);
   border: 0;
   background: none;
-  color: #8a8a8a;
+  color: var(--carousel-arrow, #8a8a8a);
+  filter: var(--carousel-arrow-filter, none);
   cursor: pointer;
   z-index: 20;
   transition: color var(--dur) var(--ease);
 }
 .arrow:hover {
-  color: var(--c-ink);
+  color: var(--carousel-arrow-hover, var(--c-ink));
 }
 .prev {
   left: 0;
@@ -75,5 +77,5 @@
   text-align: center;
   font-family: var(--f-serif);
   font-size: var(--fs-small);
-  color: var(--c-ink);
+  color: var(--carousel-ink, var(--c-ink));
 }

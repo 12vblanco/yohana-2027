@@ -19,19 +19,19 @@ export function MediaProduction() {
       <div className={`stage ${styles.inner}`}>
         <Callout data={callout} className={styles.callout} />
 
-        <h3 className={styles.subheading}>{designLayout.heading}</h3>
+        <h3 className={styles.subheading} data-reveal>{designLayout.heading}</h3>
         <div className={styles.layouts}>
           {designLayout.galleries.map((g, i) => (
             <Slideshow key={i} items={g} label={`${designLayout.heading} ${i + 1}`} fit="contain" interval={6000 + i * 900} className={styles.layoutShow} />
           ))}
         </div>
 
-        <h3 className={`${styles.subheading} ${styles.videoHeading}`}>{videos.heading}</h3>
+        <h3 className={`${styles.subheading} ${styles.videoHeading}`} data-reveal>{videos.heading}</h3>
         <div className={styles.videos}>
           <VideoPlaylist items={videos.items} />
         </div>
 
-        <h3 className={`${styles.subheading} ${styles.photoHeading}`}>{photography.heading}</h3>
+        <h3 className={`${styles.subheading} ${styles.photoHeading}`} data-reveal>{photography.heading}</h3>
       </div>
       <div className={styles.photos}>
         <PhotoStrip items={photography.items} />

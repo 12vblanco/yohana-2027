@@ -7,7 +7,7 @@ export function Blogs() {
   return (
     <section id="blogs-articles-section" className={styles.blogs} data-nav-tone="dark" aria-labelledby="blogs-articles">
       <div className={`stage ${styles.inner}`}>
-        <h2 id="blogs-articles" className={styles.heading}>
+        <h2 id="blogs-articles" className={styles.heading} data-reveal>
           {heading}
         </h2>
         <ul className={styles.grid}>

@@ -11,7 +11,7 @@ export function CaseStudy() {
     <section id="case-study-section" className={styles.case} data-nav-tone="dark" aria-labelledby="case-study">
       <TornEdge color="var(--c-charcoal)" position="top" variant="ripped" />
       <div className={`stage ${styles.grid}`}>
-        <h2 id="case-study" className={styles.heading}>
+        <h2 id="case-study" className={styles.heading} data-reveal>
           {heading}
         </h2>
         <Img uri={image.src} alt={image.alt} sizes="(max-width: 760px) 90vw, 451px" className={styles.cover} />

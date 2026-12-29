@@ -14,19 +14,19 @@ export function ExhibitionDesign() {
 
       <div className={`paper ${styles.paper}`}>
         <div className={`stage ${styles.ruled}`}>
-          <h3 className={styles.subheading}>{floorPlans.heading}</h3>
+          <h3 className={styles.subheading} data-reveal>{floorPlans.heading}</h3>
           <Carousel3D items={floorPlans.items} label={floorPlans.heading} />
 
           <Callout data={callout} className={styles.callout} />
 
-          <h3 className={styles.subheading}>{concepts.heading}</h3>
+          <h3 className={styles.subheading} data-reveal>{concepts.heading}</h3>
           <Carousel3D items={concepts.items} label={concepts.heading} direction={-1} />
         </div>
       </div>
 
       <div className={styles.recent}>
         <div className={`stage ${styles.ruled} ${styles.recentInner}`}>
-          <h3 className={styles.subheading}>{recent.heading}</h3>
+          <h3 className={styles.subheading} data-reveal>{recent.heading}</h3>
           <Slideshow items={recent.items} label={recent.heading} className={styles.slideshow} />
           <Button href={portfolio.href} className={styles.portfolio}>
             {portfolio.label}

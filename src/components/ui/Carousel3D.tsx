@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { PointerEvent as ReactPointerEvent } from 'react';
+import type { PointerEvent as ReactPointerEvent, ReactNode } from 'react';
 import type { GalleryItem } from '../../content/types';
 import { Img } from './Img';
 import { Lightbox } from './Lightbox';
@@ -8,8 +8,9 @@ import styles from './Carousel3D.module.css';
 
 /**
  * Cover-flow carousel (replaces Wix "3D Carousel"). Click the centre slide to open it with its caption.
+ * Image galleries open in the lightbox; pass `renderSlide` + `onOpen` to show other slides (e.g. video posters).
  * Drag (mouse or touch) to scroll: slides follow the pointer and snap to the nearest one on release.
- * Auto-advances every few seconds; pauses while hovered, focused, dragged or open in the lightbox.
+ * Auto-advances every few seconds (unless `autoplay` is false); pauses while hovered, focused, dragged or open in the lightbox.
  */
 const AUTOPLAY_MS = 3500;
 
@@ -28,14 +29,36 @@ function onTick(fn: () => void) {
   };
 }
 
-interface Props {
-  items: GalleryItem[];
+interface BaseProps {
   label: string;
   /** autoplay direction: 1 = next slide comes in from the right (rotates left), -1 = rotates right */
   direction?: 1 | -1;
+  /** verb for the centre slide's accessible name, e.g. "Open" or "Play video:" */
+  openLabel?: string;
+  /** how much the centre slide is enlarged (default 1.2; 1 = same scale as the stack around it) */
+  centreScale?: number;
+  /** title of the centre slide under the carousel (default true) */
+  caption?: boolean;
+  /** turn on its own every few seconds (default true) */
+  autoplay?: boolean;
+  className?: string;
+}
+interface ImageProps extends BaseProps {
+  items: GalleryItem[];
+  renderSlide?: never;
+  onOpen?: never;
+}
+interface CustomProps extends BaseProps {
+  items: { title: string }[];
+  renderSlide: (index: number) => ReactNode;
+  onOpen: (index: number) => void;
 }
 
-export function Carousel3D({ items, label, direction = 1 }: Props) {
+export function Carousel3D(props: ImageProps | CustomProps) {
+  const { label, direction = 1, openLabel = 'Open', centreScale = 1.2, caption = true, autoplay = true, className = '', renderSlide, onOpen } = props;
+  const items: { title: string }[] = props.items;
+  // image galleries only: custom slides handle their own opening
+  const gallery = onOpen ? null : (props.items as GalleryItem[]);
   const [active, setActive] = useState(0);
   const [lightbox, setLightbox] = useState<number | null>(null);
   // drag distance in slide steps (fractional), null when not dragging
@@ -46,10 +69,10 @@ export function Carousel3D({ items, label, direction = 1 }: Props) {
   const n = items.length;
 
   useEffect(() => {
-    if (n < 2 || paused || drag !== null || lightbox !== null) return;
+    if (!autoplay || n < 2 || paused || drag !== null || lightbox !== null) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     return onTick(() => setActive((a) => (a + direction + n) % n));
-  }, [n, paused, drag, lightbox, direction]);
+  }, [autoplay, n, paused, drag, lightbox, direction]);
 
   // signed (fractional while dragging) distance from the centre, wrapped around
   const offset = (i: number) => {
@@ -84,7 +107,7 @@ export function Carousel3D({ items, label, direction = 1 }: Props) {
 
   return (
     <div
-      className={styles.carousel}
+      className={`${styles.carousel} ${className}`}
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
@@ -105,23 +128,28 @@ export function Carousel3D({ items, label, direction = 1 }: Props) {
           const hidden = abs > 2.5;
           return (
             <button
-              key={`${item.src}-${i}`}
+              key={`${item.title}-${i}`}
               className={styles.slide}
               style={{
-                transform: `translateX(${d * 34}%) scale(${abs < 1 ? 1.2 - abs * 0.38 : 1 - abs * 0.18}) rotateY(${d * -18}deg)`,
+                transform: `translateX(${d * 34}%) scale(${abs < 1 ? centreScale - abs * (centreScale - 0.82) : 1 - abs * 0.18}) rotateY(${d * -18}deg)`,
                 zIndex: 10 - Math.round(abs),
                 opacity: Math.min(1, Math.max(0, 3 - abs)),
                 pointerEvents: hidden ? 'none' : 'auto',
               }}
               onClick={() => {
                 if (moved.current) return; // end of a drag, not a click
-                if (Math.round(d) === 0) setLightbox(i);
-                else setActive(i);
+                if (Math.round(d) !== 0) setActive(i);
+                else if (onOpen) onOpen(i);
+                else setLightbox(i);
               }}
-              aria-label={Math.round(d) === 0 ? `Open ${item.title}` : `Show ${item.title}`}
+              aria-label={Math.round(d) === 0 ? `${openLabel} ${item.title}` : `Show ${item.title}`}
               tabIndex={hidden ? -1 : 0}
             >
-              <Img uri={item.src} alt={item.title} sizes="(max-width: 980px) 70vw, 420px" className={styles.image} />
+              {renderSlide ? (
+                renderSlide(i)
+              ) : (
+                <Img uri={gallery![i].src} alt={item.title} sizes="(max-width: 980px) 70vw, 420px" className={styles.image} />
+              )}
             </button>
           );
         })}
@@ -132,17 +160,21 @@ export function Carousel3D({ items, label, direction = 1 }: Props) {
       <button className={`${styles.arrow} ${styles.next}`} onClick={() => setActive((active + 1) % n)} aria-label="Next">
         <Chevron dir="right" />
       </button>
-      <p className={styles.caption} aria-live="polite">
-        {items[active].title}
-      </p>
-      <Lightbox
-        items={items.map((it) => ({ uri: it.src, alt: it.title, title: it.title, description: it.description }))}
-        index={lightbox}
-        onChange={(i) => {
-          setLightbox(i);
-          if (i !== null) setActive(i);
-        }}
-      />
+      {caption && (
+        <p className={styles.caption} aria-live="polite">
+          {items[active].title}
+        </p>
+      )}
+      {gallery && (
+        <Lightbox
+          items={gallery.map((it) => ({ uri: it.src, alt: it.title, title: it.title, description: it.description }))}
+          index={lightbox}
+          onChange={(i) => {
+            setLightbox(i);
+            if (i !== null) setActive(i);
+          }}
+        />
+      )}
     </div>
   );
 }

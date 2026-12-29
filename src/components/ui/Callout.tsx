@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import type { Callout as CalloutData } from '../../content/types';
+import { useInView } from '../../lib/useInView';
 import styles from './Callout.module.css';
 
 interface Props {
@@ -10,10 +11,19 @@ interface Props {
   style?: CSSProperties;
 }
 
-/** Yellow speech-bubble card. Shows its title; hover/focus reveals the body text (as on the Wix site). */
+/**
+ * Yellow speech-bubble card. Pops out of its tail corner when scrolled into view.
+ * Shows its title; hover/focus swaps it for the body text (as on the Wix site).
+ */
 export function Callout({ data, tail = 'left', className = '', style }: Props) {
+  const [ref, inView] = useInView<HTMLElement>();
   return (
-    <aside className={`${styles.callout} ${styles[tail]} ${className}`} style={style} tabIndex={0}>
+    <aside
+      ref={ref}
+      className={`${styles.callout} ${styles[tail]} ${inView ? styles.shown : styles.pending} ${className}`}
+      style={style}
+      tabIndex={0}
+    >
       <p className={styles.title}>{data.title}</p>
       <p className={styles.body}>{data.body}</p>
     </aside>

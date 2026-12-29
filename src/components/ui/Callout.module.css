@@ -11,6 +11,7 @@
   text-align: center;
   cursor: default;
   z-index: 3;
+  --swap-dur: 220ms;
 }
 
 /* speech-bubble tail */
@@ -19,6 +20,16 @@
   position: absolute;
   bottom: -18px;
   border-style: solid;
+}
+.left {
+  --origin: left bottom;
+  --tilt: -8deg;
+  border-radius: 8px 8px 8px 0; /* square corner where the tail joins */
+}
+.right {
+  --origin: right bottom;
+  --tilt: 8deg;
+  border-radius: 8px 8px 0 8px;
 }
 .left::after {
   left: 0;
@@ -34,7 +45,14 @@
 .title,
 .body {
   grid-area: 1 / 1;
-  transition: opacity var(--dur) var(--ease);
+}
+
+/* hover swap runs in sequence: the outgoing text fades out, then the incoming one fades in */
+.title {
+  transition: opacity var(--swap-dur) var(--ease) var(--swap-dur);
+}
+.body {
+  transition: opacity var(--swap-dur) var(--ease);
 }
 
 .title {
@@ -55,10 +73,58 @@
 .callout:hover .title,
 .callout:focus-visible .title {
   opacity: 0;
+  transition-delay: 0s;
 }
 .callout:hover .body,
 .callout:focus-visible .body {
   opacity: 1;
+  transition-delay: var(--swap-dur);
+}
+
+/* entrance: the bubble pops out of its tail corner, then the title rises in.
+   fill-mode backwards only, so the hover opacity swap is untouched afterwards */
+.pending {
+  visibility: hidden;
+}
+.shown {
+  transform-origin: var(--origin);
+  animation: callout-pop 1s linear backwards;
+}
+.shown .title {
+  animation: callout-rise 450ms var(--ease) 450ms backwards;
+}
+
+/* pops up past full size, then settles with a couple of smaller bounces */
+@keyframes callout-pop {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.3) rotate(var(--tilt));
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  15% {
+    opacity: 1;
+  }
+  45% {
+    transform: translateY(-6px) scale(1.1) rotate(calc(var(--tilt) * -0.5));
+    animation-timing-function: ease-in-out;
+  }
+  65% {
+    transform: translateY(2px) scale(0.95) rotate(calc(var(--tilt) * 0.25));
+    animation-timing-function: ease-in-out;
+  }
+  82% {
+    transform: scale(1.03);
+    animation-timing-function: ease-in-out;
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes callout-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 
 /* touch devices: no hover, so show the full text */

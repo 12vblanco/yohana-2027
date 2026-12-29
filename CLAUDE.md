@@ -51,9 +51,11 @@ Built and QA'd locally (desktop + 390px mobile). Not pushed or deployed yet.
 - Added 2026-12-28 at Victor's request: animated signature logo, hero "watch video" modal, adaptive dot-nav colours
   (`data-nav-tone` per section), carousel drag + autoplay (concepts runs the opposite way), looping masonry photo
   strip, ripped-paper edges on the case study, talk cards at their image ratio with the Wix yellow hover panel.
+- Added 2026-12-29 at Victor's request: callouts pop out of their tail corner when scrolled into view
+  (`src/lib/useInView.ts`); hover swaps title → body in sequence instead of a simultaneous crossfade.
+- 2026-12-29, Victor: both "Design Development Portfolio" buttons point to the Drive folder (the one under *recent exhibitions* went to the Napier profile on Wix).
 ### Open questions / offered, not done
 - "From Philippines to Scotland" blog card has no link on Wix.
-- The "Design Development Portfolio" button under *recent exhibitions* goes to the Napier profile (same as Wix). Should it be the Drive folder?
 - Two missing images need re-supplying from Yohana.
 - Domain, analytics and the Netlify site name are undecided.
 

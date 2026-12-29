@@ -10,7 +10,7 @@ export function StripHeader({ title, video, id, tone }: { title: string; video: 
     <header className={styles.strip} data-nav-tone={tone}>
       <BgVideo id={video} />
       <div className={`stage ${styles.inner}`}>
-        <h2 id={id} className={styles.title}>
+        <h2 id={id} className={styles.title} data-reveal>
           {title}
         </h2>
       </div>

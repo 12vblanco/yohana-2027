@@ -1,29 +1,32 @@
 import { useRef, useState } from 'react';
 import type { Video } from '../../content/types';
-import { ArrowRight, PlayIcon } from './icons';
+import { Carousel3D } from './Carousel3D';
+import { PlayIcon } from './icons';
 import styles from './VideoPlaylist.module.css';
 
 // poster frames are stored locally by scripts/fetch-youtube-thumbs.mjs
 const thumb = (id: string, w: 1280 | 320) => `/media/youtube/${id}-${w}.webp`;
 
 /**
- * Main YouTube player + thumbnail rail (replaces Wix Video channel).
+ * Main YouTube player + cover-flow carousel of every video (replaces Wix Video channel).
+ * Drag or use the arrows to browse; clicking the centre poster plays it in the main player.
  * The iframe only loads after the visitor presses play (privacy + performance).
  */
 export function VideoPlaylist({ items }: { items: Video[] }) {
   const [current, setCurrent] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const rail = useRef<HTMLUListElement>(null);
+  const player = useRef<HTMLDivElement>(null);
   const v = items[current];
 
   const select = (i: number) => {
     setCurrent(i);
     setPlaying(true);
+    player.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
 
   return (
     <div className={styles.playlist}>
-      <div className={styles.player}>
+      <div className={styles.player} ref={player}>
         {playing ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${v.youtubeId}?autoplay=1&rel=0`}
@@ -42,19 +45,23 @@ export function VideoPlaylist({ items }: { items: Video[] }) {
         )}
       </div>
 
-      <ul className={styles.rail} ref={rail}>
-        {items.map((item, i) => (
-          <li key={item.youtubeId} className={styles.railItem}>
-            <button className={styles.thumb} data-active={i === current} onClick={() => select(i)} aria-label={`Play video: ${item.title}`}>
-              <img className={styles.thumbImage} src={thumb(item.youtubeId, 320)} alt="" loading="lazy" />
-              <span className={styles.thumbTitle}>{i === current ? 'Now Playing' : item.title}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-      <button className={styles.next} onClick={() => rail.current?.scrollBy({ left: rail.current.clientWidth, behavior: 'smooth' })}>
-        Next <ArrowRight />
-      </button>
+      <Carousel3D
+        items={items}
+        label="Videos"
+        openLabel="Play video:"
+        autoplay={false}
+        centreScale={1}
+        caption={false}
+        className={styles.carousel}
+        onOpen={select}
+        renderSlide={(i) => (
+          <>
+            <img className={styles.thumbImage} src={thumb(items[i].youtubeId, 1280)} alt="" loading="lazy" draggable={false} />
+            <span className={styles.thumbTitle}>{items[i].title}</span>
+            {i === current && playing && <span className={styles.nowPlaying}>Now Playing</span>}
+          </>
+        )}
+      />
     </div>
   );
 }

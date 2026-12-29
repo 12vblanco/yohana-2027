@@ -29,7 +29,7 @@ export function About() {
         </div>
 
         <div className={styles.text}>
-          <h2 id="about-heading" className={styles.heading}>
+          <h2 id="about-heading" className={styles.heading} data-reveal>
             {heading}
           </h2>
           {paragraphs.map((p) => (

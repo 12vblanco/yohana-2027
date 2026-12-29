@@ -30,7 +30,7 @@ export function Talks() {
     <section id="talks-workshops-section" className={styles.talks} data-nav-tone="dark" aria-labelledby="talks-workshops">
       <div className={`stage ${styles.inner}`}>
         <Callout data={callout} className={styles.callout} />
-        <h2 id="talks-workshops" className={styles.heading}>
+        <h2 id="talks-workshops" className={styles.heading} data-reveal>
           {heading}
         </h2>
         <ul className={styles.grid}>

@@ -9,11 +9,13 @@ import { Hero, SiteHeader } from './components/sections/Hero';
 import { MediaProduction } from './components/sections/MediaProduction';
 import { Talks } from './components/sections/Talks';
 import { DotNav } from './components/ui/DotNav';
+import { useRevealOnScroll } from './lib/useRevealOnScroll';
 import styles from './App.module.css';
 
 const RIBBONS = 'ff0023_1e33b6f274384605b2db485e4272f08e~mv2.png';
 
 export default function App() {
+  useRevealOnScroll();
   const ribbons = resolveMedia(RIBBONS);
   const vars = { '--ribbons': ribbons ? `url(${ribbons.url(1920)})` : 'none' } as CSSProperties;
 

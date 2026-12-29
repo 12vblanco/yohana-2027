@@ -10,7 +10,7 @@ export function Contact() {
     <footer id="contact" className={styles.contact} data-nav-tone="light" aria-labelledby="contact-heading">
       {bg && <div className={styles.bg} style={{ backgroundImage: `url(${bg.url(1920)})` }} aria-hidden="true" />}
       <div className={`stage ${styles.inner}`}>
-        <h2 id="contact-heading" className={styles.heading}>
+        <h2 id="contact-heading" className={styles.heading} data-reveal>
           {heading}
         </h2>
         <ul className={styles.icons}>

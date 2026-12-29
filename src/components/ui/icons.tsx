@@ -34,7 +34,7 @@ export const ArrowRight = ({ className = '' }: IconProps) => (
 );
 
 export const Chevron = ({ dir, className = '' }: IconProps & { dir: 'left' | 'right' }) => (
-  <svg className={`${styles.icon} ${styles.chevron} ${dir === 'left' ? styles.chevronLeft : styles.chevronRight} ${className}`} viewBox="0 0 24 24" {...base} strokeWidth={2} aria-hidden="true">
+  <svg className={`${styles.icon} ${styles.chevron} ${dir === 'left' ? styles.chevronLeft : styles.chevronRight} ${className}`} viewBox="0 0 24 24" {...base} strokeWidth={2.75} aria-hidden="true">
     <path className={styles.shape} d={dir === 'left' ? 'm15 5-7 7 7 7' : 'm9 5 7 7-7 7'} />
   </svg>
 );

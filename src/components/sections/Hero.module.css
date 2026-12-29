@@ -24,18 +24,25 @@
 }
 
 .signature {
-  width: 30px;
+  width: 33px;
   height: 38px;
   overflow: visible;
 }
 .signaturePath {
   fill: none;
   stroke: var(--c-white);
-  stroke-width: 2.6;
+  stroke-width: 2.8;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 1 2;
-  animation: write 1.8s cubic-bezier(0.45, 0, 0.35, 1) 0.3s both;
+  /* delay + duration are set per stroke inline */
+  animation: write 0.6s cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+.signatureDot {
+  fill: var(--c-white);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dot 0.18s ease-out both;
 }
 
 @keyframes write {
@@ -43,12 +50,22 @@
     stroke-dashoffset: 1;
     opacity: 0;
   }
-  2% {
+  1% {
     opacity: 1;
   }
   to {
     stroke-dashoffset: 0;
     opacity: 1;
+  }
+}
+@keyframes dot {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -109,6 +126,28 @@
   letter-spacing: -0.02em;
   color: var(--c-white);
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* intro then headline fade up on page load */
+.intro,
+.headline {
+  animation: heroIn 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.intro {
+  animation-delay: 0.2s;
+}
+.headline {
+  animation-delay: 0.45s;
+}
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* opens the background video in a modal */

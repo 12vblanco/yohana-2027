@@ -5,17 +5,30 @@ import { VideoModal } from '../ui/VideoModal';
 import { ExpandIcon } from '../ui/icons';
 import styles from './Hero.module.css';
 
-/* single pen stroke traced from /brand/signature.webp, so it can be drawn on load */
-const SIGNATURE_PATH =
-  'M17,21.5 C16,25 14.5,29 14,32 C13.8,33.5 15.5,34 17,33 C20,31 24,25 26,21 C25,27 22,34 18,41 C14,48 10,54 7,57.5 C5,60 1.5,59.5 2.5,57 C5,51 10,44 15,39 C20,34 25,30 30,26.5 C35,21 40,12 45,2 C46,0.5 48,1 47.5,3 C46,10 39,19 34,25.5 C30,31 27,38 24,46 C22.5,50 22,51.5 23.5,50.5 C25,48 26.5,41 28.5,35.5 C34,32 41,27 45.5,23.5';
+/*
+ * "yf." monoline signature traced from /brand/signature.webp (its narrow loops collapsed to single strokes).
+ * Strokes are drawn one after another at a steady writing speed (delay/duration in seconds), then the dot lands.
+ */
+const SIGNATURE_STROKES = [
+  // y
+  { d: 'M17,21.5 C15.6,26 14,30 14,32.3 C14,34.2 16.2,34.1 18.2,32.4 C21.2,29.8 24,25.2 26,21 C24.4,29 19,40 3,58.5', delay: 0.3, dur: 0.75 },
+  // f stem, from the top hook down
+  { d: 'M47.5,3 C47.5,0.6 45.2,0.8 43.8,3.6 C38,15 28,35 22.5,50.5', delay: 1.17, dur: 0.57 },
+  // f crossbar
+  { d: 'M22.5,38.5 C30,34.3 38,29.2 45.5,23.5', delay: 1.86, dur: 0.28 },
+];
+const SIGNATURE_DOT_DELAY = 2.24;
 
 export function SiteHeader() {
   return (
     <header id="site-header" className={styles.header} data-nav-tone="dark">
       <div className="stage">
         <a href="#introduction" className={styles.brand}>
-          <svg className={styles.signature} viewBox="0 0 48 60" aria-hidden="true">
-            <path className={styles.signaturePath} d={SIGNATURE_PATH} pathLength={1} />
+          <svg className={styles.signature} viewBox="0 0 52 60" aria-hidden="true">
+            {SIGNATURE_STROKES.map(({ d, delay, dur }) => (
+              <path key={d} className={styles.signaturePath} d={d} pathLength={1} style={{ animationDelay: `${delay}s`, animationDuration: `${dur}s` }} />
+            ))}
+            <circle className={styles.signatureDot} cx="50" cy="21.8" r="1.6" style={{ animationDelay: `${SIGNATURE_DOT_DELAY}s` }} />
           </svg>
           <span className={styles.name}>{site.meta.name}</span>
         </a>
