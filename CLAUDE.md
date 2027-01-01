@@ -88,6 +88,9 @@ Built and QA'd locally (desktop + 390px mobile). Not pushed or deployed yet.
 - 2026-12-29, Victor: open phone menu shows the animated signature + name bottom-left (replays on each open; `ui/Signature.tsx`
   shared with the header). About on ≤860px: photo and buttons share one width (the longest button's).
 - 2026-12-29, Victor: LinkedIn icon removed; Instagram = https://www.instagram.com/yohanaworks/.
+- 2027-01-01, Victor (security pass): enforced CSP + Permissions-Policy in `netlify.toml`. New third-party embeds, fonts or
+  analytics need a CSP change there; editing the inline script in `index.html` needs a new hash (the build prints it).
+  Unknown paths return 404 and go straight to the home page (`public/404.html`).
 ### Open questions / offered, not done
 - Nav labels still say "Exhibition Design" / "Media Production" (headings renamed/removed). Ask Yohana if they should change.
 - "From Philippines to Scotland" blog card has no link on Wix.

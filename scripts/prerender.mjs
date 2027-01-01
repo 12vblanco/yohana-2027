@@ -3,6 +3,7 @@
 // 3. renders <App /> into dist/index.html and adds canonical URL, absolute share image, JSON-LD,
 //    robots.txt and sitemap.xml. The site URL comes from SITE_URL, else Netlify's URL; without one the
 //    absolute-URL tags and the sitemap are skipped (local builds).
+import { createHash } from 'node:crypto';
 import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -68,6 +69,14 @@ const mount = '<div id="root" class="root"></div>';
 if (!html.includes(mount)) throw new Error('prerender: #root mount point not found in dist/index.html');
 html = html.replace(mount, `<div id="root" class="root">${appHtml}</div>`).replace('</head>', `    ${head.join('\n    ')}\n  </head>`);
 writeFileSync(indexPath, html);
+
+// the Content-Security-Policy only runs inline scripts whose hash it lists
+const csp = readFileSync(path.join(root, 'netlify.toml'), 'utf8').match(/^\s*Content-Security-Policy = "(.*)"/m)?.[1] ?? '';
+for (const [, attrs, code] of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
+  if (/\ssrc=|application\/ld\+json/.test(attrs)) continue;
+  const hash = `'sha256-${createHash('sha256').update(code).digest('base64')}'`;
+  if (!csp.includes(hash)) throw new Error(`prerender: inline script not allowed by the CSP. Update script-src in netlify.toml with ${hash}`);
+}
 
 writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n${siteUrl ? `\nSitemap: ${siteUrl}/sitemap.xml\n` : ''}`);
 if (siteUrl) {

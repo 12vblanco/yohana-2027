@@ -13,7 +13,8 @@ for (const [name, viewport] of [
   ['desktop', { width: 1440, height: 900 }],
   ['phone', { width: 390, height: 844 }],
 ]) {
-  const page = await browser.newPage({ viewport, reducedMotion: 'reduce' });
+  // bypassCSP: axe is injected as an inline script, which the site's own policy blocks
+  const page = await browser.newPage({ viewport, reducedMotion: 'reduce', bypassCSP: true });
   await page.goto(url, { waitUntil: 'load' });
   const h = await page.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y < h; y += 600) {

@@ -48,6 +48,25 @@ await play.scrollIntoViewIfNeeded();
 await play.click();
 if (!(await page.locator('iframe[src*="youtube-nocookie.com/embed/"]').count())) problems.push('video iframe did not load');
 
+// refresh: the scroll position is kept, and section links land on their section
+const scrollY = () => page.evaluate(() => Math.round(window.scrollY));
+const sectionTop = () => page.evaluate(() => document.getElementById('talks-workshops').getBoundingClientRect().top);
+const near = (a, b) => Math.abs(a - b) <= 50;
+await page.goto(url, { waitUntil: 'load' });
+await page.evaluate(() => scrollTo({ top: 1500, behavior: 'instant' }));
+await page.waitForTimeout(800);
+await page.reload({ waitUntil: 'load' });
+await page.waitForTimeout(1500);
+if (!near(await scrollY(), 1500)) problems.push(`refresh lost the scroll position: 1500 -> ${await scrollY()}`);
+await page.goto('about:blank');
+await page.goto(new URL('/#talks-workshops', url).href, { waitUntil: 'load' });
+for (const step of ['section link', 'refresh on a section link']) {
+  await page.waitForTimeout(2500);
+  const top = await sectionTop();
+  if (top < -5 || top > 150) problems.push(`${step}: #talks-workshops is ${Math.round(top)}px from the top`);
+  if (step === 'section link') await page.reload({ waitUntil: 'load' });
+}
+
 // external links: warnings only (some sites block bots or are slow)
 const warnings = [];
 const links = await page.evaluate(() => [...new Set([...document.querySelectorAll('a[href^="http"]')].map((a) => a.href))]);
