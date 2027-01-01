@@ -69,19 +69,6 @@
   color: var(--c-yellow);
 }
 
-/* labels always show; narrower screens put them on a dark tab so they read over the content; phones hide the menu */
-@media (max-width: 1280px) {
-  .label {
-    padding: 2px 6px;
-    background: rgba(0, 0, 0, 0.6);
-    color: var(--c-white);
-    text-shadow: none;
-  }
-  .link:hover .label,
-  .link[aria-current] .label {
-    color: var(--c-yellow);
-  }
-}
 /* phone menu: burger button top-right, full-screen list of sections */
 .burger,
 .menu {
